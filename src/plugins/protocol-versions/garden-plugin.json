@@ -1,0 +1,13 @@
+{
+  "id": "protocol-versions",
+  "name": "Protocol Versions",
+  "version": "0.1.0",
+  "description": "Show one version of a protocol or game at a time: lines tagged [+fix] or [-fix] appear or disappear as fixes are switched on.",
+  "author": "RainbowBunny",
+  "scripts": [
+    "assets/protocol-versions.js"
+  ],
+  "styles": [
+    "styles/protocol-versions.css"
+  ]
+}
