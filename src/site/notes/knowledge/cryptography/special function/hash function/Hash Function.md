@@ -23,21 +23,25 @@ Reference:
 >
 > `[BS §8.1]`
 
-> [!remark] What a hash function is for `[HPS §8.1]`
+> [!remark] What a hash function is for
 > It maps an arbitrarily long document to a short digest, and it should be
 > - fast to compute;
 > - hard to invert: given a digest $t$, hard to find any $m$ with $H(m) = t$ — [[knowledge/cryptography/special function/one-way function/One-Way Functions\|one-wayness]];
 > - collision resistant: hard to find $m_0 \neq m_1$ with $H(m_0) = H(m_1)$ — the game in Security.
 >
 > When $|\mathcal M| > |\mathcal T|$, collisions exist by the pigeonhole principle; the requirement is only that they be hard to find.
+>
+> `[HPS §8.1]`
 
-> [!remark] Asymptotic form `[BS §8.1.1]`
+> [!remark] Asymptotic form
 > With a system parameterization $P$, the spaces are families $M = \{\mathcal M_{\lambda, \Lambda}\}_{\lambda, \Lambda}$ and $T = \{\mathcal T_{\lambda, \Lambda}\}_{\lambda, \Lambda}$, both efficiently recognizable, and $H$ takes
 > - $\lambda \in \mathbb Z_{\geq 1}$: the security parameter;
 > - $\Lambda \in \mathrm{Supp}(P(\lambda))$: the system parameter;
 > - $m \in \mathcal M_{\lambda, \Lambda}$: the message;
 >
 > and outputs an element of $\mathcal T_{\lambda, \Lambda}$. A family indexed by a public random matrix, such as [[knowledge/cryptography/special function/hash function/scheme/Ajtai Hash Function\|Ajtai Hash Function]] ($f_\mathbf A$), fits this form with the matrix inside $\Lambda$.
+>
+> `[BS §8.1.1]`
 
 ### Keyed hash function
 
@@ -56,8 +60,10 @@ Reference:
 >
 > `[BS §7.1]`
 
-> [!remark] Asymptotic form `[BS §7.1.2]`
+> [!remark] Asymptotic form
 > As for the keyless form, with three families $K, M, T$: all efficiently recognizable, and $K$ and $T$ also efficiently sampleable. $H$ takes $\lambda$, $\Lambda$, a key $k \in \mathcal K_{\lambda, \Lambda}$ and a message $m \in \mathcal M_{\lambda, \Lambda}$, and outputs an element of $\mathcal T_{\lambda, \Lambda}$.
+>
+> `[BS §7.1.2]`
 
 ## Security
 

@@ -36,7 +36,7 @@ Reference:
 
 ## Security
 
-> [!security] Collision resistance is preserved `[BS §8.4]`
+> [!security] Collision resistance is preserved
 > **Scope**
 > - $L$: poly-bounded.
 > - $h$: a [[knowledge/cryptography/special function/hash function/Hash Function#Collision Resistance\|collision resistant]] hash function over $(\mathcal X \times \mathcal Y, \mathcal X)$.
@@ -46,9 +46,13 @@ Reference:
 > **Property**
 > There is a collision finder $\mathcal B$ against $h$, an elementary wrapper around $\mathcal A$, with
 > $$\mathsf{Adv}^{\mathsf{cr}}_{H_\mathrm{MD}}(\mathcal A) = \mathsf{Adv}^{\mathsf{cr}}_{h}(\mathcal B).$$
+>
+> `[BS §8.4]`
 
-> [!proof] Why `[Wu]`
+> [!proof] Proof
 > Take a collision $M \neq M'$ for $H_\mathrm{MD}$. The two chains end in the same value; walk back along them, block by block, until the inputs to $h$ differ. That pair of inputs is a collision for $h$. The length in $PB$ is what guarantees such a pair: if $|M| \neq |M'|$, the last blocks already differ.
+>
+> `[Wu]`
 
 ## Related
 

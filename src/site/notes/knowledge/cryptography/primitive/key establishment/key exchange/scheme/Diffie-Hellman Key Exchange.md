@@ -28,7 +28,7 @@ Instantiates:: [[knowledge/cryptography/primitive/key establishment/key exchange
 > - $\alpha, \beta \in \mathbb Z_q$: the secret exponents of Alice and Bob.
 > - $u = g^\alpha$, $v = g^\beta$: the values they send. $w$: the shared secret.
 
-> [!scheme] Diffie-Hellman Key Exchange `[BS §10.4]`
+> [!scheme] Diffie-Hellman Key Exchange
 > | | Alice | | Bob |
 > | --- | --- | --- | --- |
 > | 1 | $\alpha \xleftarrow{\$} \mathbb Z_q$<br>$u \leftarrow g^\alpha$ | $\xrightarrow{\ u\ }$ | |
@@ -37,7 +37,7 @@ Instantiates:: [[knowledge/cryptography/primitive/key establishment/key exchange
 >
 > The transcript is $T_P = (u, v)$ and the shared key is $k = w$. The two messages do not depend on each other and can be sent in either order. `[BS §10.4]` `[Gal12 §20.2.1]`
 
-> [!remark] The shape behind it `[BS §10.4]`
+> [!remark] The shape behind it
 > Alice sends $E(\alpha)$ for a random secret $\alpha$, Bob sends $E(\beta)$, and both compute $F(\alpha, \beta)$, where
 > 1. $E$ is easy to compute;
 > 2. given $\alpha$ and $E(\beta)$, $F(\alpha, \beta)$ is easy to compute;
@@ -45,6 +45,8 @@ Instantiates:: [[knowledge/cryptography/primitive/key establishment/key exchange
 > 4. given $E(\alpha)$ and $E(\beta)$, $F(\alpha, \beta)$ is hard to compute.
 >
 > Diffie–Hellman takes $E(\alpha) = g^\alpha$ and $F(\alpha, \beta) = g^{\alpha\beta}$; requirement 4 is then the [[knowledge/cryptography/assumptions/Computational Diffie-Hellman Assumption\|CDH assumption]].
+>
+> `[BS §10.4]`
 
 > [!remark] Notation in the literature
 > | source | form | differences |
@@ -67,8 +69,10 @@ Instantiates:: [[knowledge/cryptography/primitive/key establishment/key exchange
 
 ### Against an eavesdropper
 
-> [!security] Session-key security with authenticated links `[CK01 Thm 2]`
+> [!security] Session-key security with authenticated links
 > If the [[knowledge/cryptography/assumptions/Decisional Diffie-Hellman Assumption\|DDH assumption]] holds in $\mathbb G$, the two-move protocol 2DH is SK-secure in the authenticated-links model, where the adversary schedules and reads every message but cannot change or inject any ([[knowledge/cryptography/primitive/key establishment/key exchange/Authenticated Key Exchange#SK-security\|Authenticated Key Exchange#SK-security]]).
+>
+> `[CK01 Thm 2]`
 
 > [!remark] The original argument
 > `[DH76 §III]` gives no proof: computing $K_{ij}$ from $Y_i, Y_j$ would follow from computing logarithms in $\mathrm{GF}(q)$, and the authors see no other way. With $q$ near $2^b$, the users need at most $2b$ multiplications while the best logarithm algorithm then known needs about $q^{1/2} = 2^{b/2}$ operations: for $b = 200$, about $400$ against $2^{100}$.
@@ -78,8 +82,10 @@ Instantiates:: [[knowledge/cryptography/primitive/key establishment/key exchange
 
 ## Cryptanalysis
 
-> [!attack] Man in the middle `[Gal12 §20.5]` `[Cia24]`
+> [!attack] Man in the middle
 > The protocol is not secure against an active adversary: an adversary who intercepts $u$ and $v$ and runs the protocol separately with each party ends with two keys, one shared with Alice and one with Bob, and neither party can detect it. The message flow is in [[knowledge/cryptography/cryptanalysis/Man-in-the-Middle Attack#Against Diffie–Hellman\|Man-in-the-Middle Attack#Against Diffie–Hellman]]. Security above is proved only with authenticated links.
+>
+> `[Gal12 §20.5]` `[Cia24]`
 
 > [!remark] Signing the values is not enough
 > `[Gal12 §20.5]` suggests that each party sign its value, given authentic copies of the peers' public keys, and adds that this does not prevent all attacks. The identity-misbinding attack on signed DH is in [[knowledge/cryptography/cryptanalysis/Man-in-the-Middle Attack#Identity misbinding\|Man-in-the-Middle Attack#Identity misbinding]]; [[knowledge/cryptography/primitive/key establishment/key exchange/scheme/Sign-and-MAC Key Exchange\|SIGMA]] is a design that resists it.
@@ -92,13 +98,15 @@ Instantiates:: [[knowledge/cryptography/primitive/key establishment/key exchange
 > - $q$: a large prime. $\alpha$: a primitive element of $\mathrm{GF}(q)$.
 > - $X_i \in \{1, 2, \dots, q - 1\}$: the secret of user $i$. $Y_i$: its public value.
 
-> [!scheme] Public key distribution with a public file `[DH76 §III]`
+> [!scheme] Public key distribution with a public file
 > - **Registration** — each user $i$ chooses $X_i$ uniformly and places
 >     $$Y_i = \alpha^{X_i} \bmod q$$
 >     in a public file, with its name and address; $X_i$ stays secret.
 > - **Key** — users $i$ and $j$ use
 >     $$K_{ij} = \alpha^{X_i X_j} \bmod q.$$
 >     User $i$ fetches $Y_j$ from the file and computes $Y_j^{X_i} \bmod q$; user $j$ computes $Y_i^{X_j} \bmod q$.
+>
+> `[DH76 §III]`
 
 > [!remark] Authenticated by the file, and static
 > - The public file "must be protected from unauthorized modification"; it needs no read protection, and since it changes rarely, strong write protection is practical `[DH76 §III]`. So the original is authenticated by its directory: a man in the middle must change an entry of the file, not a message.
@@ -129,7 +137,7 @@ Instantiates:: [[knowledge/cryptography/primitive/key establishment/key exchange
 > - $\phi$: an $\ell$-distortion map for $P$; $\hat e_\ell$: the modified pairing it defines ([[knowledge/math/algebra/structures/elliptic curve/Bilinear Pairings\|Bilinear Pairings]]).
 > - $n_A, n_B, n_C$: the secrets of Alice, Bob and Carl.
 
-> [!scheme] Joux's one-round tripartite key exchange `[HPS]`
+> [!scheme] Joux's one-round tripartite key exchange
 > - Each party publishes one point:
 >     - Alice: $Q_A = n_A P$;
 >     - Bob: $Q_B = n_B P$;

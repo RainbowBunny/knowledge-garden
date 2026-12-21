@@ -31,7 +31,7 @@ Reference:
 
 ## Security
 
-> [!security] Collision resistant in the ideal permutation model `[BS §8.8.1]`
+> [!security] Collision resistant in the ideal permutation model
 > **Scope**
 > - $\pi$: modeled as a random permutation $\Pi$, which $\mathcal A$ can query (the permutation analogue of the [[knowledge/cryptography/assumptions/idealized models/Ideal Cipher Model\|Ideal Cipher Model]]).
 > - $v \leq r$; $2^v$ and $2^c$ super-poly.
@@ -40,6 +40,8 @@ Reference:
 > ---
 > **Property**
 > $$\mathsf{Adv}^{\mathsf{cr\text{-}ic}}_{H}(\mathcal A) \leq \frac{q (q - 1)}{2^v} + \frac{q (q + 1)}{2^c}.$$
+>
+> `[BS §8.8.1]`
 
 ## Related
 

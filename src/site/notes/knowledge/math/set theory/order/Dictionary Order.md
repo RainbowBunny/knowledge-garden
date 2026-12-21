@@ -50,8 +50,10 @@ Reference:
 > - $\{1, 2\} \times \mathbb Z_{>0}$: every element of $\{1\} \times \mathbb Z_{>0}$ lies below every element of $\{2\} \times \mathbb Z_{>0}$. The element $(2, 1)$ is not the smallest and has no immediate predecessor, so this set does not have the [[knowledge/math/set theory/order/Order Isomorphism\|order type]] of $\mathbb Z_{>0}$, where every element but $1$ has one.
 > - In $\mathbb Z_{>0} \times \mathbb Z_{>0}$ the elements $(n, 1)$ with $n \geq 2$ have no immediate predecessor.
 
-> [!example] Antidictionary order `[Mun00 §10 Ex 9]`
+> [!example] Antidictionary order
 > On the sequences $x = (x_1, x_2, \dots)$ of positive integers that end in an infinite string of $1$s, set $x < y$ iff for some $n$, $x_n < y_n$ and $x_i = y_i$ for all $i > n$: compare at the last place where they differ. The exercise shows that this set is well-ordered and that for every $n$ some section of it has the order type of $(\mathbb Z_{>0})^n$ in the dictionary order.
+>
+> `[Mun00 §10 Ex 9]`
 
 ## Related
 

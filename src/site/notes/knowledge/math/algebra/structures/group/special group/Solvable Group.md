@@ -28,10 +28,12 @@ Reference:
 
 ## Example
 
-> [!example] Solvable and not `[Jud §13.2]`
+> [!example] Solvable and not
 > - Every abelian group: $G \supset \{e\}$.
 > - $S_4$: the series $S_4 \supset A_4 \supset \{e, (1\,2)(3\,4), (1\,3)(2\,4), (1\,4)(2\,3)\} \supset \{e\}$ has abelian factors.
 > - $S_n$ for $n \geq 5$ is not solvable: $S_n \supset A_n \supset \{e\}$ is a composition series with the nonabelian factor $A_n$.
+>
+> `[Jud §13.2]`
 
 > [!example] Groups of order $p^a q^b$
 > Every group whose order has at most two prime factors is solvable — [[knowledge/math/algebra/structures/group/special group/Burnside's Solvability Theorem\|Burnside's Solvability Theorem]] `[Put Thm A]`. $S_5$, of order $120 = 2^3 \cdot 3 \cdot 5$, shows that three primes are too many.

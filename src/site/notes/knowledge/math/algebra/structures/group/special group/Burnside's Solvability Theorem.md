@@ -27,8 +27,10 @@ Reference:
 
 ## Property
 
-> [!remark] How it is proved `[Put]`
+> [!remark] How it is proved
 > The key step is a nontrivial proper normal subgroup, after which induction on $|G|$ applies. It comes from character theory: matrix entries of representations are algebraic integers, which gives that $|\mathrm{cl}(g)|\, \chi(g) / \chi(1)$ is an algebraic integer (Lemma 0.3). A conjugacy class of prime-power size greater than 1 then yields a normal subgroup (Prop 0.4), and such a class exists: take a nontrivial central element of a Sylow $q$-subgroup, whose centralizer contains that subgroup.
+>
+> `[Put]`
 
 > [!remark] Not three primes
 > $S_5$ has order $2^3 \cdot 3 \cdot 5$ and is not solvable `[Jud §13.2]`.

@@ -32,8 +32,10 @@ Reference:
 >
 > `[BS §4.3.1]`. So $t$ of the order of $1 / \varepsilon^2$ known plaintext–ciphertext pairs recover the bit $k[S_2]$ with high probability.
 
-> [!remark] Cost `[HAC Note 7.6]`
+> [!remark] Cost
 > For linear cryptanalysis of DES, the complexity of the attack is essentially its data complexity: the number of known plaintext–ciphertext pairs it needs.
+>
+> `[HAC Note 7.6]`
 
 ## Related
 

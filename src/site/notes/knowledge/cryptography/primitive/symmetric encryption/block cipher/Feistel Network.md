@@ -67,7 +67,7 @@ Reference:
 
 ## Security
 
-> [!security] Luby–Rackoff — three rounds of a PRF give a secure block cipher `[BS §4.5]` `[Ros Thm 7.3.4]`
+> [!security] Luby–Rackoff — three rounds of a PRF give a secure block cipher
 > **Scope**
 > - $F$: a [[knowledge/cryptography/special function/pseudorandom function/Pseudorandom Function#Secure PRF\|secure PRF]] over $(\mathcal K, \mathcal X, \mathcal X)$, with $N = |\mathcal X| = 2^n$ super-poly.
 > - $\mathcal A$: a $Q$-query [[knowledge/cryptography/primitive/symmetric encryption/block cipher/Block Ciphers#Secure Block Cipher\|block cipher adversary]] against the Luby–Rackoff cipher $\mathcal E$.
@@ -76,13 +76,17 @@ Reference:
 > **Property**
 > There is a PRF adversary $\mathcal B$, an elementary wrapper around $\mathcal A$, with
 > $$\mathsf{Adv}^{\mathsf{prp}}_{\mathcal E}(\mathcal A) \leq 3 \cdot \mathsf{Adv}^{\mathsf{prf}}_{F}(\mathcal B) + \frac{Q^2}{N} + \frac{Q^2}{2N^2}.$$
+>
+> `[BS §4.5]` `[Ros Thm 7.3.4]`
 
-> [!remark] How many rounds `[Ros §7.3–7.5]`
+> [!remark] How many rounds
 > | rounds | with PRF round functions |
 > | --- | --- |
 > | 2 | never a secure PRP `[Ros Ex 7.5]` |
 > | 3 | a secure PRP, but not a strong PRP `[Ros Thm 7.3.4, Ex 7.10]` |
 > | 4 | a strong PRP, with independent round keys `[Ros §7.4.1, Ex 7.11]` |
+>
+> `[Ros §7.3–7.5]`
 
 ## Example
 

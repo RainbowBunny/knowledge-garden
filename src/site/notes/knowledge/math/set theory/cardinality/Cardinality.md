@@ -76,8 +76,10 @@ Reference:
 >
 > `[Mun00 §10 Ex 11]`, using the [[knowledge/math/set theory/choice/Well-Ordering Theorem\|Well-Ordering Theorem]].
 
-> [!proof] Why `[Mun00 §10 Ex 10, 11]`
+> [!proof] Proof
 > Assume $B \neq \emptyset$ and well-order $A$ and $B$. If there is a surjection $A \to B$, sending each $b$ to the least element of its preimage is an injection $B \to A$. If there is none, then no section of $A$ maps onto $B$ either, and the [[knowledge/math/set theory/order/Principle of Recursive Definition#Example\|recursion]] $h(x) = \text{smallest}\,[B \setminus h(S_x)]$ defines an injection $h : A \to B$.
+>
+> `[Mun00 §10 Ex 10, 11]`
 
 ### The continuum
 

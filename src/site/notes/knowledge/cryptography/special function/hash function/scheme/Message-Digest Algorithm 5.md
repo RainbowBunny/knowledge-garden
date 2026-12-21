@@ -23,10 +23,12 @@ Instantiates:: [[knowledge/cryptography/special function/hash function/Hash Func
 
 ## Cryptanalysis
 
-> [!attack] Collisions `[WFLY04]`
+> [!attack] Collisions
 > Wang, Feng, Lai and Yu found collisions for MD5 with its original initial value: pairs of two-block messages $M_0 \| M_1$ and $M_0' \| M_1'$. Finding $(M_0, M_0')$ took about one hour on an IBM P690, and the second blocks 15 seconds to 5 minutes. The method works for any given initial value.
+>
+> `[WFLY04]`
 
-> [!example] A colliding pair — the second pair of `[WFLY04]`
+> [!example] A colliding pair — the second pair of
 > Two 128-byte messages that differ in 6 bytes and have the same MD5 digest, `79054025255fb1a26e4bc422aef54eb4`:
 > ```python
 > block1 = bytes.fromhex("d131dd02c5e6eec4693d9a0698aff95c2fcab58712467eab4004583eb8fb7f8955ad340609f4b30283e488832571415a085125e8f7cdc99fd91dbdf280373c5bd8823e3156348f5bae6dacd436c919c6dd53e2b487da03fd02396306d248cda0e99f33420f577ee8ce54b67080a80d1ec69821bcb6a8839396f9652b6ff72a70")
@@ -39,10 +41,12 @@ Instantiates:: [[knowledge/cryptography/special function/hash function/Hash Func
 > $$\mathrm{MD5}(M \| S) = \mathrm{MD5}(M' \| S).$$
 > A common *prefix* breaks this pair: after a prefix, the chaining value entering the two blocks is no longer the one the pair was found for.
 
-> [!attack] Chosen-prefix collisions `[SLW07]`
+> [!attack] Chosen-prefix collisions
 > Given any two prefixes $m_1, m_2$, find $b_1, b_2$ with
 > $$\mathrm{MD5}(m_1 \| b_1) = \mathrm{MD5}(m_2 \| b_2),$$
 > at a cost of about $2^{52}$ calls to the compression function (ePrint version). With it, Stevens, Lenstra and de Weger built two MD5-based X.509 certificates with identical signatures but different public keys. The prefixes may differ — what the previous attack cannot do.
+>
+> `[SLW07]`
 
 ## Related
 

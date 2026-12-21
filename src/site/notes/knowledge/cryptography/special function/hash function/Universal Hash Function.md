@@ -159,7 +159,7 @@ Reference:
 >
 > `[BS §7.1.1]`
 
-> [!proof] Why
+> [!proof] Proof
 > $\mathcal B$ runs $\mathcal A$, picks one of the at most $Q^2/2$ pairs $i < j$ of its list at random, and outputs $(m_i, m_j)$. Whenever the list contains a colliding pair, $\mathcal B$ picks it with probability at least $2/Q^2$.
 
 ### Leftover hash lemma
@@ -192,7 +192,7 @@ Reference:
 > $$\Pr_\mathbf A[\mathbf A \mathbf r = \mathbf A \mathbf r'] = q^{-n} \quad \text{for all } \mathbf r \neq \mathbf r' \in \mathbb Z_q^m,$$
 > so $\mathcal H$ is universal with $|\mathcal Y| = q^n$.
 
-> [!proof] Why
+> [!proof] Proof
 > $\mathbf d = \mathbf r - \mathbf r' \neq \mathbf 0$ has a nonzero coordinate, a unit since $q$ is prime. For each row $\mathbf a$ of $\mathbf A$, $\langle \mathbf a, \mathbf d \rangle$ is then uniform in $\mathbb Z_q$, so it is $0$ with probability $1/q$, independently across the $n$ rows.
 
 ## Related

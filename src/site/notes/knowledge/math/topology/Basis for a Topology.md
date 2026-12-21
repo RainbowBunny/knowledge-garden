@@ -47,7 +47,7 @@ Reference:
 >
 > `[Mun00 §13, Lemma 13.1]`. `[Hat p. 7]` and `[Mor Def 2.2.2]` take the second line as the definition of a basis of a given topology.
 
-> [!proof] Why
+> [!proof] Proof
 > - $\emptyset \in \mathcal T$ vacuously, and $X \in \mathcal T$ by the first condition. Unions of members of $\mathcal T$ are in $\mathcal T$ directly. For $U_1, U_2 \in \mathcal T$ and $x \in U_1 \cap U_2$, choose $x \in B_i \subseteq U_i$; the second condition gives $x \in B_3 \subseteq B_1 \cap B_2 \subseteq U_1 \cap U_2$. Finite intersections follow by induction.
 > - Each $B \in \mathcal B$ lies in $\mathcal T$, hence so does every union of basis elements. Conversely, every $U \in \mathcal T$ equals $\bigcup \{B \in \mathcal B : B \subseteq U\}$.
 

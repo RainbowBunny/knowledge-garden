@@ -41,8 +41,10 @@ Reference:
 >
 > The vault calls key generation $\mathsf{KeyGen}$ whatever the source writes.
 
-> [!remark] Attacks and breaks `[GMR88 §2.2–2.3]`
+> [!remark] Attacks and breaks
 > `[GMR88]` grades the attacker's access — key-only, known-message, generic chosen-message, directed chosen-message, adaptive chosen-message — and its success — total break (the secret key), universal forgery (any message), selective forgery (a message chosen in advance), existential forgery (some message). The game in Security grants the strongest access and asks for the weakest success.
+>
+> `[GMR88 §2.2–2.3]`
 
 ## Property
 
@@ -131,7 +133,7 @@ Reference:
 > - $b = 1$;
 > - $m \notin \{m_1, m_2, \dots\}$.
 >
-> The advantage is $\mathsf{Adv}^{\mathsf{euf\text{-}cma\text{-}ro}}_{\mathsf{SIG}}(\mathcal A) = \Pr[\mathcal A \text{ wins}]$. The [[knowledge/cryptography/identification protocol/Schnorr Identification#Security Analysis of Schnorr Signatures\|Schnorr]] and [[knowledge/cryptography/primitive/digital signatures/ID and Signatures from Sigma#The Fiat-Shamir Heuristic for Signatures\|Fiat–Shamir]] signature theorems are stated for it.
+> The advantage is $\mathsf{Adv}^{\mathsf{euf\text{-}cma\text{-}ro}}_{\mathsf{SIG}}(\mathcal A) = \Pr[\mathcal A \text{ wins}]$. The [[knowledge/cryptography/primitive/digital signatures/scheme/Schnorr Signature#Security\|Schnorr]] and [[knowledge/cryptography/primitive/digital signatures/Fiat-Shamir Signature#Security\|Fiat–Shamir]] signature theorems are stated for it.
 
 ### Strong Unforgeability
 
@@ -179,6 +181,7 @@ Reference:
 | | hardness | proof |
 | --- | --- | --- |
 | [[knowledge/cryptography/primitive/digital signatures/scheme/ElGamal Signature\|ElGamal Signature]] | discrete logarithm | none for the textbook scheme; a modified scheme in the random oracle model |
+| [[knowledge/cryptography/primitive/digital signatures/scheme/Schnorr Signature\|Schnorr Signature]] | discrete logarithm | random oracle model |
 | [[knowledge/cryptography/primitive/digital signatures/Digital Signature Algorithm\|Digital Signature Algorithm]] | discrete logarithm | — |
 | [[knowledge/cryptography/primitive/digital signatures/scheme/Lyubashevsky Signature\|Lyubashevsky Signature]] | SIS | random oracle model |
 | [[knowledge/cryptography/primitive/digital signatures/scheme/Dilithium\|Dilithium]] | Module-LWE, Module-SIS | — |
@@ -194,7 +197,7 @@ Reference:
 | [[knowledge/cryptography/primitive/digital signatures/Hash-and-Sign with Target Collision Resistance\|Hash-and-Sign with Target Collision Resistance]] | a signature and a TCR hash | a signature on long messages, salted |
 | [[knowledge/cryptography/primitive/digital signatures/Randomized Lamport Signature\|Randomized Lamport Signature]] | Lamport and an eTCR hash | a one-time signature on long messages |
 
-- [[knowledge/cryptography/primitive/digital signatures/ID and Signatures from Sigma\|ID and Signatures from Sigma]], [[knowledge/cryptography/verifiable computing/compiler/Fiat-Shamir Transform\|Fiat-Shamir Transform]] — a Σ-protocol identification scheme becomes a signature in the random oracle model
+- [[knowledge/cryptography/primitive/digital signatures/Fiat-Shamir Signature\|Fiat-Shamir Signature]], [[knowledge/cryptography/verifiable computing/compiler/Fiat-Shamir Transform\|Fiat-Shamir Transform]] — a Σ-protocol identification scheme becomes a signature in the random oracle model
 
 ### Siblings
 - [[knowledge/cryptography/primitive/message authentication/Message Integrity\|Message Integrity]] — the symmetric analogue: one shared key signs and verifies, so a MAC cannot be checked by third parties

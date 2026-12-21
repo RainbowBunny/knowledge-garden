@@ -39,7 +39,7 @@ Reference:
 >
 > `[Mun00 §3 Ex 13]`. `[Leb Prop 1.1.11]` proves the case of an ordered field, by negating.
 
-> [!proof] Why
+> [!proof] Proof
 > $L \neq \emptyset$ because $B$ is bounded below. Every $b \in B$ is an upper bound of $L$, and $B \neq \emptyset$, so $L$ is bounded above; let $\alpha = \sup L$. Each $b \in B$ is an upper bound of $L$, so $\alpha \leq b$: $\alpha$ is a lower bound of $B$. Every lower bound $\ell \in L$ satisfies $\ell \leq \alpha$, since $\alpha$ is an upper bound of $L$. So $\alpha$ is the greatest lower bound of $B$.
 
 ## Variant

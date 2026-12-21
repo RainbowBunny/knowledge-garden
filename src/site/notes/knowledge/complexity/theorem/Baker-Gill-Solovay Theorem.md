@@ -17,10 +17,6 @@ Reference:
 > - [[knowledge/complexity/complexity class/operator/Complexity Class with Oracle\|Oracle classes]] $\mathsf P^O$, $\mathsf{NP}^O$.
 >
 > ---
-> ### Condition
-> - None.
->
-> ---
 > ### Property
 > There is an oracle $A$ with $\mathsf P^A = \mathsf{NP}^A$.
 > There is an oracle $B$ with $\mathsf P^B \neq \mathsf{NP}^B$.
@@ -29,7 +25,7 @@ Reference:
 
 ## Property
 
-> [!proof] Why
+> [!proof] Proof
 > - $A$ = [[knowledge/complexity/problem/machine/Exponential Computation\|EXPCOM]], the triples $\langle M, x, 1^n \rangle$ such that $M$ outputs $1$ on $x$ within $2^n$ steps. With this oracle a polynomial-time machine runs any exponential-time computation in one query, so $\mathsf{EXP} \subseteq \mathsf P^{A} \subseteq \mathsf{NP}^{A} \subseteq \mathsf{EXP}$.
 > - For any $B$, $U_B = \{1^n : B \text{ contains a string of length } n\}$ is in $\mathsf{NP}^B$: guess the string and query it. $B$ is built in stages so that the $i$-th polynomial-time oracle machine, run on $1^n$ for a fresh large $n$, cannot query all $2^n$ strings of length $n$; $B$ then contains an unqueried one exactly when the machine rejects. So no machine decides $U_B$, and $U_B \notin \mathsf P^B$.
 >

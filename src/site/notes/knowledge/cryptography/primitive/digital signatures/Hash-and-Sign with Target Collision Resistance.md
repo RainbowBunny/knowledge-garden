@@ -47,7 +47,7 @@ Reference:
 
 ## Security
 
-> [!security] Secure, if the scheme is secure and the hash TCR `[BS §13.2.1]`
+> [!security] Secure, if the scheme is secure and the hash TCR
 > **Scope**
 > - $\mathsf{SIG}$: [[knowledge/cryptography/primitive/digital signatures/Digital Signature#Unforgeability\|existentially unforgeable]].
 > - $H$: [[knowledge/cryptography/special function/hash function/Hash Function#Target Collision Resistance\|target collision resistant]].
@@ -57,9 +57,13 @@ Reference:
 > **Property**
 > There are a signature adversary $\mathcal B_\mathsf{SIG}$ and a TCR adversary $\mathcal B_H$, elementary wrappers around $\mathcal A$, with
 > $$\mathsf{Adv}^{\mathsf{euf\text{-}cma}}_{\mathsf{SIG}'}(\mathcal A) \leq \mathsf{Adv}^{\mathsf{euf\text{-}cma}}_{\mathsf{SIG}}(\mathcal B_\mathsf{SIG}) + Q \cdot \mathsf{Adv}^{\mathsf{tcr}}_{H}(\mathcal B_H).$$
+>
+> `[BS §13.2.1]`
 
-> [!remark] TCR instead of collision resistance `[HK06 Introduction]`
+> [!remark] TCR instead of collision resistance
 > In the TCR game the attacker commits to its message before the salt is drawn — as the signer draws a fresh $r$ only after a message is chosen. This is a weaker requirement on $H$ than collision resistance. The factor $Q$ comes from guessing which of the signed messages the forgery collides with.
+>
+> `[HK06 Introduction]`
 
 > [!remark] Not signing the salt
 > If only $H(r, m)$ is signed and $r$ travels in the clear, TCR no longer suffices: the forger may change the salt as well. An [[knowledge/cryptography/special function/hash function/Hash Function#Enhanced Target Collision Resistance\|enhanced TCR]] hash covers this case `[HK06 Introduction, §1.1]` — [[knowledge/cryptography/primitive/digital signatures/Randomized Lamport Signature\|Randomized Lamport Signature]].

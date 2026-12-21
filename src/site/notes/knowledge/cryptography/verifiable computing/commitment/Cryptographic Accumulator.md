@@ -102,7 +102,7 @@ Reference:
 > [!definition] Building Blocks
 > - [[knowledge/cryptography/special function/compression function/scheme/Two-Input Lattice Hash\|Two-Input Lattice Hash]] $f_\mathbf H$ — two blocks of $\mathcal C_\beta^{n k_H}$ in, one block out, collision resistant under $\mathsf{MSIS}^{(\infty)}_{n, m, \beta, q_H}$.
 
-> [!scheme] Lattice Merkle-Tree Accumulator `[TNLPS26 §4.1]`
+> [!scheme] Lattice Merkle-Tree Accumulator
 > - $\mathrm{pp} \leftarrow \mathsf{Setup}(1^\lambda)$: (Randomized) Setup algorithm.
 >     - **Input**: the security parameter $1^\lambda$.
 >     - **Output**: $\mathrm{pp} = (q_H, n, B, \mathbf H = [\mathbf H_0 \mid \mathbf H_1])$.
@@ -131,9 +131,13 @@ Reference:
 >         1. $\mathbf v_{\ell-1} \leftarrow d$.
 >         2. For $k = \ell - 1, \dots, 0$: $\mathbf v_{k-1} \leftarrow \mathsf{dec}_B\big(\mathbf H_{j_k} \mathbf v_k + \mathbf H_{1 - j_k} \mathbf w_k \bmod q_H\big)$.
 >         3. Returns $1$ iff $\mathbf v_{-1} = u$.
+>
+> `[TNLPS26 §4.1]`
 
-> [!theorem] Security of the Merkle-tree accumulator `[TNLPS26 Thm 1]`
+> [!theorem] Security of the Merkle-tree accumulator
 > The accumulator above is correct, and secure in the sense of Accumulator Security under $\mathsf{MSIS}^{(\infty)}_{n, m, \beta, q_H}$.
+>
+> `[TNLPS26 Thm 1]`
 
 > [!remark] The binary original
 > `[LNWX18 Def 5, Lemma 1]` build the same tree over $\mathbb Z_q$ from the binary hash $h_\mathbf A$ — [[knowledge/cryptography/special function/compression function/scheme/Two-Input Lattice Hash#The binary original\|Two-Input Lattice Hash#The binary original]].

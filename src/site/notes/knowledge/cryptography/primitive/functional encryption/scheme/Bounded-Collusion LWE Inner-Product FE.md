@@ -68,7 +68,7 @@ Instantiates:: [[knowledge/cryptography/primitive/functional encryption/Inner-Pr
 >
 > `[ABPSY17 §4.2]`
 
-> [!remark] What changes from `[ALS16]`
+> [!remark] What changes from
 > `[ABPSY17 §4.2]` presents the scheme as a modification of the LWE scheme of `[ALS16]` for the random-key bounded-collusion model: the vectors are doubled to length $2\ell$, and a key is the Gaussian lift $\bar{\mathbf x}$ of $\mathbf x$ on the coset $\mathbf x + p\mathbb Z^{2\ell}$, with width $\sigma_1$ on the first half and $\sigma_2$ on the second.
 
 ## Property
@@ -84,8 +84,10 @@ Instantiates:: [[knowledge/cryptography/primitive/functional encryption/Inner-Pr
 
 ### $L$-IND-CPA
 
-> [!security] $L$-IND-CPA under LWE `[ABPSY17 Thm 18]`
+> [!security] $L$-IND-CPA under LWE
 > Under the conditions of Parameters, $\mathsf{FE}_\mathsf{LWE}$ is $L$-IND-CPA secure — the [[knowledge/cryptography/primitive/functional encryption/Inner-Product Functional Encryption#Random-key bounded collusion\|random-key bounded-collusion game]] with at most $L$ key queries and vectors in $\mathbb Z_p^{2\ell}$ — under the [[knowledge/cryptography/assumptions/lattice-based/LWE/Learning With Error#Decision Variant\|$\mathrm{LWE}_{n, m, q, \alpha'}$ assumption]].
+>
+> `[ABPSY17 Thm 18]`
 
 > [!lemma] Lemmas used in the proof
 > - **Lemma 4** (Gaussian modulo a sublattice) — for full-rank lattices $\Lambda' \subseteq \Lambda$ of the same dimension and $\varepsilon \in (0, 1/2)$, if $s_m(\Sigma) \geq \eta_\varepsilon(\Lambda')$, then $\mathcal D_{\Lambda, \Sigma, \mathbf c} \bmod \Lambda'$ is within statistical distance $2\varepsilon$ of uniform over $\Lambda / \Lambda'$. ([[knowledge/math/algebra/structures/lattice/Lattice Smoothing\|Lattice Smoothing]])
@@ -94,7 +96,7 @@ Instantiates:: [[knowledge/cryptography/primitive/functional encryption/Inner-Pr
 >
 > `[ABPSY17 Lemmas 4, 5, 7]`
 
-> [!proof] Games of the proof of Theorem 18 `[ABPSY17 §4.2]`
+> [!proof] Proof — games of the proof of Theorem 18
 > Game 0 is the $L$-IND-CPA game: the challenger shows random vectors $\mathbf x_1, \mathbf x_2, \ldots \xleftarrow{\$} \mathbb Z_p^{2\ell}$, $\mathcal A$ asks for keys of at most $L$ of them, gets $C^* \leftarrow \mathsf{Enc}(\mathrm{pk}, \mathbf y_\beta)$ for its admissible pair $\mathbf y_0, \mathbf y_1$, and makes no further key query. The games change how the challenger runs two algorithms; each table has one column per game, "same" where a line is unchanged, and the justification of the hop from the previous game in its last row.
 >
 > **The random vectors and their keys** (one run per vector shown to $\mathcal A$; the key is handed over only if $\mathcal A$ asks for it):
@@ -128,6 +130,8 @@ Instantiates:: [[knowledge/cryptography/primitive/functional encryption/Inner-Pr
 > **Goal** of every game
 > - **Output** — the bit $b'$ of $\mathcal A$; $W_\beta$ is the event $b' = 1$ when $\mathbf y_\beta$ is encrypted.
 > - **Measure** — how far apart $\Pr[W_0]$ and $\Pr[W_1]$ are; it moves by the amounts in the hop rows, and is $2^{-\Omega(\lambda)}$ in Game 4.
+>
+> `[ABPSY17 §4.2]`
 
 > [!remark] Two letters for the query bound
 > `[ABPSY17 §2.2]` calls the notion $Q$-IND-CPA with $Q$ key queries; §4.2 uses $L$ for the number of key queries and $Q$ for the number of random vectors shown. This note follows §4.2.

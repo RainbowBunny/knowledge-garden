@@ -18,7 +18,7 @@ Reference:
 > [!remark]
 > The set of equivalence classes is often denoted by $\mathbb{Z}_n, \mathbb{Z}/(n), \mathbb{Z}/n\mathbb{Z}$, or $\mathbb{F}_n$. The most common one is $\mathbb{Z}_n$.
 
-> [!proposition] 
+> [!proposition]
 > Let $m \geq 1$ be an integer.
 >- If $a_1 \equiv a_2 \pmod m$ and $b_1 \equiv b_2 \pmod m$, then $$a_1 \pm b_1 \equiv a_2 \pm b_2 \pmod m \quad \land \quad a_1 \cdot b_1 \equiv a_2 \cdot b_2 \pmod m.$$
 >- Let $a$ be an integer. Then $$\exists b: a \cdot b \equiv 1 \pmod m \iff \gcd(a, m) = 1.$$If such an integer $b$ exists, then we say that $b$ is the (multiplicative) inverse of a modulo $m.$

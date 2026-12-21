@@ -27,8 +27,10 @@ Reference:
 >
 > The **transcript** $T_P$ is the sequence of messages exchanged in one execution. It is a random variable, over the coins of $A$ and $B$. `[BS §10.1]` `[KL §10.3]`
 
-> [!remark] The problem it solves `[BS §10.1]`
+> [!remark] The problem it solves
 > Alice and Bob want to communicate online while an adversary listens; they want a **shared secret unknown to the adversary**, without having shared anything beforehand. `[BS]` calls this *anonymous* key exchange: nothing assures Alice and Bob that they are talking to each other — that is what [[knowledge/cryptography/primitive/key establishment/key exchange/Authenticated Key Exchange\|Authenticated Key Exchange]] adds.
+>
+> `[BS §10.1]`
 
 > [!remark] Notation in the literature
 > | source | form | differences |

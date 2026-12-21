@@ -29,7 +29,10 @@ Reference:
 
 ## Property
 
-> [!proof] Why — reachability by divide and conquer
+> [!intuition] Why
+> Reachability by divide and conquer.
+
+> [!proof] Proof
 > A nondeterministic $S(n)$-space machine has at most $2^{O(S(n))}$ configurations ([[knowledge/computability/computing model/turing machine/Offline Turing Machine#Configuration\|Offline Turing Machine#Configuration]]), and it accepts $x$ iff the accepting configuration is reachable from the start configuration in the configuration graph. Decide "$v$ reaches $w$ in at most $2^i$ steps" by trying every midpoint $m$ and checking "$v$ reaches $m$ in $2^{i-1}$ steps" and "$m$ reaches $w$ in $2^{i-1}$ steps" recursively, reusing the space. The recursion has depth $O(S(n))$ and each level stores one configuration of size $O(S(n))$, so the space is $O(S(n)^2)$. `[AB09 §4.2.1]`
 
 > [!corollary] PSPACE = NPSPACE

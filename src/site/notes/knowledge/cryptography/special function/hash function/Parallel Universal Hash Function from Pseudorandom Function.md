@@ -31,7 +31,7 @@ Reference:
 
 ## Security
 
-> [!security] A computational UHF `[BS §7.2.3]`
+> [!security] A computational UHF
 > **Scope**
 > - $F$: a secure PRF; $|\mathcal Y|$ super-poly.
 > - $\mathcal A$: a [[knowledge/cryptography/special function/hash function/Universal Hash Function#Secure Universal Hash Function\|UHF adversary]] against $F^\oplus$.
@@ -40,8 +40,10 @@ Reference:
 > **Property**
 > There is a [[knowledge/cryptography/special function/pseudorandom function/Pseudorandom Function#Secure PRF\|PRF adversary]] $\mathcal B$, an elementary wrapper around $\mathcal A$, with
 > $$\mathsf{Adv}^{\mathsf{uhf}}_{F^\oplus}(\mathcal A) \leq \mathsf{Adv}^{\mathsf{prf}}_{F}(\mathcal B) + \frac{1}{|\mathcal Y|}.$$
+>
+> `[BS §7.2.3]`
 
-> [!proof] Why, for the definition above
+> [!proof] Proof — for the definition above
 > Replace $F(k, \cdot)$ by a random function $f$; this costs $\mathsf{Adv}^{\mathsf{prf}}_F(\mathcal B)$. Each message gives a set of pairs $\{(i, a_i)\}$, and distinct messages give distinct sets, so some pair $(i, a)$ lies in exactly one of them. The XOR of the two digests then contains $f(i, a)$ exactly once; it is uniform and independent of the other terms, so the digests are equal with probability $1/|\mathcal Y|$.
 
 ## Related

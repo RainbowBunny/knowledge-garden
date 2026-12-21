@@ -25,17 +25,22 @@ Reference:
 
 ## Property
 
-> [!proof] Why — count the pairs $(g, x)$ with $gx = x$ twice
+> [!intuition] Why
+> Count the pairs $(g, x)$ with $gx = x$ twice.
+
+> [!proof] Proof
 > Counting by $g$ and by $x$,
 > $$\sum_{g \in G} |X_g| = \sum_{x \in X} |G_x|.$$
 > Points of one orbit have isomorphic [[knowledge/math/algebra/structures/action/Stabilizer\|stabilizers]] `[Jud Lemma 14.3.2]`, and an orbit $O$ has $|O| = |G| / |G_x|$ points ([[knowledge/math/algebra/structures/action/Stabilizer#Property\|Stabilizer#Property]]). So each orbit contributes $|O| \cdot |G| / |O| = |G|$, and the sum is $k |G|$ `[Jud Thm 14.3.3]`.
 
 ## Example
 
-> [!example] Colouring the vertices of a square `[Jud §14.3]`
+> [!example] Colouring the vertices of a square
 > Colour the four vertices of a square black or white, up to the symmetries of the square, the [[knowledge/math/algebra/structures/group/example/Dihedral Group\|Dihedral Group]] $D_4$. The fixed colourings are $2^4$ for the identity, $2$ for each of the two quarter turns, $2^2$ for the half turn and for the two reflections through edge midpoints, and $2^3$ for the two reflections through vertices:
 > $$\frac{1}{8}\left(2^4 + 2 + 2 + 2^2 + 2^2 + 2^2 + 2^3 + 2^3\right) = 6.$$
 > There are 6 colourings up to symmetry.
+>
+> `[Jud §14.3]`
 
 ## Related
 

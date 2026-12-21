@@ -60,12 +60,14 @@ Reference:
 > [!definition] Domination free
 > $P$ is [[knowledge/cryptography/foundations/Cryptographically Special Function#Domination Free Function\|domination free]] if for all distinct $m, m'$ the vector $P(m')$ does not dominate $P(m)$: some coordinate has $s'_i < s_i$ `[BS §14.3]`. A forger would then have to go back along chain $i$, from $f^{(s_i)}(x_i)$ to $f^{(s'_i)}(x_i)$ — inverting $f$.
 
-> [!example] Message digits and a checksum `[Hül13 §2.2]`
+> [!example] Message digits and a checksum
 > The usual encoding writes the message in base $w$ as $\ell_1$ digits $M_1, \dots, M_{\ell_1}$ and appends the checksum $C = \sum_i (w - 1 - M_i)$ in base $w$, $\ell_2$ more digits. Raising a message digit lowers the checksum, so for any other message some digit is smaller: the checksum makes the encoding domination free. The chains have $w - 1$ steps, the public values are the chain ends, and the signature reveals the $b_i$-th value of chain $i$.
+>
+> `[Hül13 §2.2]`
 
 ## Security
 
-> [!security] One-time secure `[BS §14.3]`
+> [!security] One-time secure
 > **Scope**
 > - $f$: one-way on $d$ iterates over $(\mathcal X, \mathcal X)$.
 > - $G_\mathrm{prg}$: a [[knowledge/cryptography/special function/pseudorandom generator/Pseudorandom Generators#Secure PRG\|secure PRG]] over $(\mathcal S, \mathcal X^n)$.
@@ -77,8 +79,10 @@ Reference:
 > **Property**
 > There are adversaries $\mathcal B_f$, $\mathcal B_G$, $\mathcal B_H$, elementary wrappers around $\mathcal A$, with
 > $$\mathsf{Adv}^{\mathsf{euf\text{-}cma}}_{\mathcal S_\mathrm{win}}(\mathcal A) \leq n d \cdot \mathsf{Adv}^{\mathsf{iow}}_{f, d}(\mathcal B_f) + \mathsf{Adv}^{\mathsf{prg}}_{G_\mathrm{prg}}(\mathcal B_G) + \mathsf{Adv}^{\mathsf{cr}}_{H}(\mathcal B_H).$$
+>
+> `[BS §14.3]`
 
-> [!remark] A proof from a PRF, withdrawn `[BDE+11]`
+> [!remark] A proof from a PRF, withdrawn
 > `[BDE+11]` claimed existential unforgeability for Winternitz built from a pseudorandom function family, without collision resistance. Its ePrint page records that ePrint 2017/938 found a flaw in the reduction, which the authors confirm; they recommend W-OTS+ `[Hül13]` instead.
 
 ## Related

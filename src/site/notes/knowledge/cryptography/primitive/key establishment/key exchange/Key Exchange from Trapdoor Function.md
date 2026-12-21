@@ -38,11 +38,13 @@ Reference:
 
 ## Security
 
-> [!security] Eavesdropper security from one-wayness `[BS §10.2]`
+> [!security] Eavesdropper security from one-wayness
 > If $\mathcal T$ is [[knowledge/cryptography/special function/trapdoor function/Trapdoor Functions#One-way Security\|one way]], the protocol is [[knowledge/cryptography/primitive/key establishment/key exchange/Key Exchange#Against an eavesdropper\|secure against an eavesdropper]]: for every eavesdropper $\mathcal A$ there is an inverter $\mathcal B$ for $\mathcal T$ with exactly the same advantage,
 > $$\mathsf{Adv}^{\mathsf{ke}}_P(\mathcal A) = \mathsf{Adv}^{\mathsf{ow}}_{\mathcal T}(\mathcal B).$$
+>
+> `[BS §10.2]`
 
-> [!proof] Reduction $\mathcal B$
+> [!proof] Proof — reduction $\mathcal B$
 > | | one-wayness challenger | | inverter $\mathcal B$ | | eavesdropper $\mathcal A$ |
 > | --- | --- | --- | --- | --- | --- |
 > | 1 | $(\mathrm{pk}, \mathrm{sk}) \leftarrow \mathcal T.\mathsf{KeyGen}()$<br>$x \xleftarrow{\$} \mathcal X$<br>$y \leftarrow F(\mathrm{pk}, x)$ | $\xrightarrow{\ \mathrm{pk},\, y\ }$ | $T_P = (\mathrm{pk}, y)$ | $\xrightarrow{\ T_P\ }$ | |
@@ -53,8 +55,10 @@ Reference:
 
 ## Example
 
-> [!example] RSA `[BS §10.3]`
+> [!example] RSA
 > With the RSA trapdoor permutation, Alice sends $(n, e)$, Bob sends $y = x^e$ for a random $x \in \mathbb Z_n$, and Alice recovers $x = y^d$; under the RSA assumption it is secure against an eavesdropper — [[knowledge/cryptography/special function/trapdoor function/Trapdoor Functions#A Trapdoor Permutation Scheme Based on RSA\|Trapdoor Functions#A Trapdoor Permutation Scheme Based on RSA]]. `[BS]` calls RSA essentially the only known reasonable candidate for a one-way trapdoor permutation.
+>
+> `[BS §10.3]`
 
 ## Related
 

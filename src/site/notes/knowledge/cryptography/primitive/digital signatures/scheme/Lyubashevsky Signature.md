@@ -56,8 +56,10 @@ Instantiates:: [[knowledge/cryptography/primitive/digital signatures/Digital Sig
 
 ### Correctness
 
-> [!property] $\mathsf{Lyu}$ Correctness `[Lyu12 Thm 4.1]`
+> [!property] $\mathsf{Lyu}$ Correctness
 > $\mathbf A \mathbf z - \mathbf T \mathbf c = \mathbf A(\mathbf S \mathbf c + \mathbf y) - \mathbf A \mathbf S \mathbf c = \mathbf A \mathbf y$, so the hash check passes; the norm check passes for an honest signature with probability at least $1 - 2^{-m}$. The signer outputs a signature with probability about $1/M$ per attempt.
+>
+> `[Lyu12 Thm 4.1]`
 
 ### Rejection sampling
 
@@ -66,7 +68,7 @@ Instantiates:: [[knowledge/cryptography/primitive/digital signatures/Digital Sig
 
 ## Security
 
-> [!security] Unforgeable under SIS, in the random oracle model `[Lyu12 Thm 4.1]`
+> [!security] Unforgeable under SIS, in the random oracle model
 > **Scope**
 > - $\mathcal A$: a polynomial-time [[knowledge/cryptography/primitive/digital signatures/Digital Signature#Unforgeability\|forger]] making at most $s$ signing queries and $h$ random-oracle queries, succeeding with probability $\delta$.
 >
@@ -75,12 +77,14 @@ Instantiates:: [[knowledge/cryptography/primitive/digital signatures/Digital Sig
 > A polynomial-time algorithm solves $\ell_2$-[[knowledge/cryptography/assumptions/lattice-based/SIS/Short Integer Solution\|$\mathrm{SIS}_{q, n, m, \beta}$]] for
 > $$\beta = (4\sigma + 2 d \kappa)\sqrt m = \tilde O(d n)$$
 > with probability about $\delta^2 / (2(h + s))$.
+>
+> `[Lyu12 Thm 4.1]`
 
 ## Related
 
 ### Siblings
 - [[knowledge/cryptography/primitive/digital signatures/scheme/Dilithium\|Dilithium]] — a lattice signature over module lattices
-- [[knowledge/cryptography/primitive/digital signatures/ID and Signatures from Sigma\|ID and Signatures from Sigma]] — the same commit–challenge–response shape, made non-interactive with a hash
+- [[knowledge/cryptography/primitive/digital signatures/Fiat-Shamir Signature\|Fiat-Shamir Signature]] — the same commit–challenge–response shape, made non-interactive with a hash
 
 ### Prerequisites
 - [[knowledge/cryptography/assumptions/lattice-based/SIS/Short Integer Solution\|Short Integer Solution]], [[knowledge/cryptography/assumptions/idealized models/Random Oracle Model\|Random Oracle Model]], [[knowledge/cryptography/primitive/digital signatures/Digital Signature\|Digital Signature]]

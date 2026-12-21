@@ -31,11 +31,13 @@ Reference:
 
 ## Property
 
-> [!proof] Well-ordering ⇒ choice
+> [!proof] Proof — well-ordering ⇒ choice
 > Given a collection $\mathcal B$ of nonempty sets, well-order $\bigcup \mathcal B$ and let $c(B)$ be the smallest element of $B$ `[Mun00 §10 Ex 5]` `[Dob18 Prop 1.17]`.
 
-> [!proof] Choice ⇒ well-ordering, in outline `[Reed Thm 5.1]`
+> [!proof] Proof — choice ⇒ well-ordering, in outline
 > Fix a choice function $\varphi$ giving each proper subset $S \subsetneq A$ an element $\varphi(S) \in A \setminus S$. Call a well-ordered subset $W \subseteq A$ a $\varphi$-chain if each $t \in W$ is $\varphi$ of its own section: $t = \varphi(S_t)$. Any two $\varphi$-chains are comparable, one being equal to the other or a section of it, so their union $U$ is again a $\varphi$-chain. If $U \neq A$, putting $\varphi(U)$ on top gives a larger $\varphi$-chain; hence $U = A$. `[Dob18 Thm 1.40]` and `[Nor12 Thm 10]` prove the same implication.
+>
+> `[Reed Thm 5.1]`
 
 > [!corollary] An uncountable well-ordered set exists
 > Well-order any uncountable set, such as $\mathbb R$ `[Mun00 §10]`. This is the starting point of the [[knowledge/math/set theory/order/Minimal Uncountable Well-Ordered Set\|Minimal Uncountable Well-Ordered Set]].

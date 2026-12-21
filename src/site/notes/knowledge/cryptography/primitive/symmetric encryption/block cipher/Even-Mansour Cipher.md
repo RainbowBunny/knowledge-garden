@@ -62,7 +62,7 @@ Reference:
 
 ## Security
 
-> [!security] EX against exhaustive search, in the ideal cipher model `[BS §4.7.3]`
+> [!security] EX against exhaustive search, in the ideal cipher model
 > **Scope**
 > - $\mathcal E$: a block cipher over $(\mathcal K, \mathcal X)$, modeled as an [[knowledge/cryptography/assumptions/idealized models/Ideal Cipher Model\|ideal cipher]].
 > - $P_1, P_2$: each uniform over $\mathcal X' \subseteq \mathcal X$.
@@ -71,9 +71,13 @@ Reference:
 > ---
 > **Property**
 > $$\mathsf{Adv}^{\mathsf{prp\text{-}ic}}_{\mathcal E X}(\mathcal A) \leq \frac{2 Q_s Q_\mathrm{ic}}{|\mathcal K| \, |\mathcal X'|}.$$
+>
+> `[BS §4.7.3]`
 
-> [!remark] Effective key length `[KR01]`
+> [!remark] Effective key length
 > For an idealized cipher $F$ with $k$-bit keys and $n$-bit blocks, $FX$ has effective key length at least $k + n - 1 - \lg m$ bits, where $m$ bounds the number of pairs $(x, FX(K, x))$ the adversary obtains. Exhaustive search on $F$ costs about $|\mathcal K|$; the whitening adds about $n$ bits.
+>
+> `[KR01]`
 
 ## Related
 

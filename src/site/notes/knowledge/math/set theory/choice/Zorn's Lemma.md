@@ -34,8 +34,10 @@ Reference:
 
 ## Property
 
-> [!proof] From the maximum principle `[Mun00 §11]`
+> [!proof] Proof — from the maximum principle
 > By the [[knowledge/math/set theory/choice/Hausdorff Maximum Principle\|Hausdorff Maximum Principle]] there is a maximal chain $B$; let $c$ be an upper bound of $B$. If $c \prec d$ for some $d$, then $d \notin B$, since every element of $B$ is $\preceq c \prec d$, and $B \cup \{d\}$ is a chain properly containing $B$, against maximality. So $c$ is maximal.
+>
+> `[Mun00 §11]`
 
 ### Kuratowski's lemma
 

@@ -40,8 +40,10 @@ Reference:
 >
 > `[Alu09 III.1.2]`
 
-> [!remark] Zero divisors in `[Jud]`
+> [!remark] Zero divisors in
 > `[Jud §16.1]` defines a zero divisor only in a commutative ring, and only for a *nonzero* element $a$. With the definition above, $0$ is a left- and right-zero-divisor in every nonzero ring (take $b = 1$).
+>
+> `[Jud]`
 
 > [!proposition] Zero-divisors and injectivity — $a$ is not a left-zero-divisor iff $x \mapsto ax$ is injective
 > In a ring $R$, $a \in R$ is not a left-(right-)zero-divisor if and only if left (resp., right) multiplication by $a$ is an [[knowledge/math/property/map/Injection\|Injection]] on $R$.
@@ -84,8 +86,10 @@ Reference:
 >
 > `[Alu09 III]`
 
-> [!remark] The same number as in `[Jud]`
+> [!remark] The same number as in
 > `[Jud §16.2]` defines the characteristic as the least positive integer $n$ such that $nr = 0$ for all $r \in R$, and $0$ if there is no such integer. For a ring with $1$ this is the additive order of $1$ (`[Jud Lemma 16.2.7]`), which generates $\ker \varphi$: the two definitions agree.
+>
+> `[Jud]`
 
 ## Property
 

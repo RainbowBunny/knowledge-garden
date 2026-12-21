@@ -34,7 +34,7 @@ Instantiates:: [[knowledge/cryptography/special function/hash function/Universal
 
 ### Universal hashing
 
-> [!security] $H_\mathrm{poly}$ is an $(\ell/p)$-UHF `[BS §7.2.1]`
+> [!security] $H_\mathrm{poly}$ is an $(\ell/p)$-UHF
 > **Scope**
 > - $H_\mathrm{poly}$ over $(\mathbb Z_p, \mathbb Z_p^{\leq \ell}, \mathbb Z_p)$.
 > - $\mathcal A$: any [[knowledge/cryptography/special function/hash function/Universal Hash Function#Secure Universal Hash Function\|UHF adversary]], even inefficient.
@@ -42,18 +42,22 @@ Instantiates:: [[knowledge/cryptography/special function/hash function/Universal
 > ---
 > **Property**
 > $$\mathsf{Adv}^{\mathsf{uhf}}_{H_\mathrm{poly}}(\mathcal A) \leq \ell / p.$$
+>
+> `[BS §7.2.1]`
 
-> [!proof] Why
+> [!proof] Proof
 > For distinct $m_0, m_1$, the difference $H_\mathrm{poly}(k, m_0) - H_\mathrm{poly}(k, m_1)$ is a polynomial in $k$ of degree at most $\ell$, and it is nonzero: if the lengths differ, the leading terms $k^{v_0}$ and $k^{v_1}$ do not cancel; if they agree, some coefficient $a_i$ differs. It has at most $\ell$ roots in $\mathbb Z_p$, so a collision has probability at most $\ell / p$ over $k$ — the [[knowledge/cryptography/special function/hash function/Universal Hash Function#Secure Universal Hash Function\|alternate characterization]].
 
 ## Variant
 
 ### $H_\mathrm{xpoly}$ — a difference unpredictable function
 
-> [!scheme] $H_\mathrm{xpoly}$ `[BS §7.4.1]`
+> [!scheme] $H_\mathrm{xpoly}$
 > $$H_\mathrm{xpoly}(k, m) = k \cdot H_\mathrm{poly}(k, m) = k^{v+1} + a_1 k^v + \dots + a_v k.$$
+>
+> `[BS §7.4.1]`
 
-> [!security] $H_\mathrm{xpoly}$ is an $((\ell + 1)/p)$-DUF `[BS §7.4.1]`
+> [!security] $H_\mathrm{xpoly}$ is an $((\ell + 1)/p)$-DUF
 > **Scope**
 > - $H_\mathrm{xpoly}$ over $(\mathbb Z_p, \mathbb Z_p^{\leq \ell}, \mathbb Z_p)$.
 > - $\mathcal A$: any [[knowledge/cryptography/special function/hash function/Universal Hash Function#Difference Unpredictability\|DUF adversary]], even inefficient.
@@ -61,12 +65,16 @@ Instantiates:: [[knowledge/cryptography/special function/hash function/Universal
 > ---
 > **Property**
 > $$\mathsf{Adv}^{\mathsf{duf}}_{H_\mathrm{xpoly}}(\mathcal A) \leq (\ell + 1) / p.$$
+>
+> `[BS §7.4.1]`
 
 > [!remark] Why the extra factor $k$
 > $H_\mathrm{poly}$ is not a DUF: for $m_0 = (a)$ and $m_1 = (a + \delta)$, the difference $H_\mathrm{poly}(k, m_1) - H_\mathrm{poly}(k, m_0) = \delta$ for every key, so $\mathcal A$ wins with probability $1$. In $H_\mathrm{xpoly}$ the difference is $k$ times a nonzero polynomial; minus $\delta$, it stays a nonzero polynomial of degree at most $\ell + 1$, with at most $\ell + 1$ roots.
 
-> [!remark] On $n$-bit blocks `[BS Ch. 7]`
+> [!remark] On $n$-bit blocks
 > The same construction works in the finite field $\mathrm{GF}(2^n)$ instead of $\mathbb Z_p$, for messages made of $n$-bit blocks.
+>
+> `[BS Ch. 7]`
 
 ## Related
 

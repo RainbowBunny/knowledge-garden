@@ -67,7 +67,7 @@ Reference:
 >
 > `[BS §10.5]`
 
-> [!proof] Algorithm $\mathcal B$
+> [!proof] Proof — algorithm $\mathcal B$
 > - **Input**: $u \in \mathbb G$.
 > - **Output**: $\mathrm{Dlog}_g(u)$ or `fail`.
 > - **Steps**:

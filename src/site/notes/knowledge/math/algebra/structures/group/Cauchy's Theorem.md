@@ -25,7 +25,10 @@ Reference:
 
 ## Property
 
-> [!proof] Why — induction on $|G|$
+> [!intuition] Why
+> Induction on $|G|$.
+
+> [!proof] Proof
 > For abelian $G$, Conrad maps a product of cyclic groups onto $G$ and uses the first isomorphism theorem. For nonabelian $G$, the [[knowledge/math/algebra/structures/action/Class Equation\|Class Equation]] $|G| = |Z(G)| + \sum_i [G : C_G(g_i)]$ gives either a proper centralizer $C_G(g_i)$ of order divisible by $p$, where induction applies, or $p \mid |Z(G)|$ and the abelian case applies `[ConCau]`. For $p = 2$, pairing each $g$ with $g^{-1}$ leaves an even number of elements with $g = g^{-1}$, one of them $e$ `[ConCau]`.
 
 > [!corollary] $p$-groups — a finite group is a $p$-group iff its order is a power of $p$

@@ -43,7 +43,7 @@ Reference:
 > The order topology on $Y$ is coarser than the [[knowledge/math/topology/Subspace Topology\|subspace topology]] on $Y$ `[Møl Lemma 2.27]`.
 > If $Y$ is [[knowledge/math/set theory/order/Strict Total Order#Convex subsets\|convex]] in $X$, the two topologies on $Y$ are equal `[Mun00 Thm 16.4]` `[Møl Lemma 2.27]`.
 
-> [!proof] Why
+> [!proof] Proof
 > For $a \in Y$, the ray $\{y \in Y : a < y\}$ of $Y$ equals $Y \cap (a, +\infty)$, so every subbasis element of the order topology on $Y$ is open in the subspace topology. Conversely, the sets $Y \cap (a, +\infty)$ and $Y \cap (-\infty, a)$ with $a \in X$ form a subbasis of the subspace topology `[Møl Lemma 2.23]`. If $a \in Y$ they are rays of $Y$. If $a \notin Y$ and $Y$ is convex, then $a$ lies below all of $Y$ or above all of $Y$, so each of them is $Y$ or $\emptyset$. `[Mun00 Thm 16.4]`
 
 ## Example

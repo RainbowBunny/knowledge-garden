@@ -31,7 +31,7 @@ Instantiates:: [[knowledge/cryptography/primitive/key establishment/key exchange
 > - $\mathsf{mac}$: a [[knowledge/cryptography/primitive/message authentication/Message Integrity#MAC Security\|secure MAC]].
 > - $\mathsf{prf}$: a [[knowledge/cryptography/special function/pseudorandom function/Pseudorandom Function#Secure PRF\|secure PRF]], keyed with the Diffie–Hellman value $g^{xy}$.
 
-> [!scheme] Sign-and-MAC Key Exchange — protocol $\Sigma_0$ `[CK02 Fig. 1]`
+> [!scheme] Sign-and-MAC Key Exchange — protocol $\Sigma_0$
 > | | initiator $I$ | | responder $R$ |
 > | --- | --- | --- | --- |
 > | 1 | $x \xleftarrow{\$} \mathbb Z_q$ | $\xrightarrow{\ s,\, g^x\ }$ | |
@@ -40,11 +40,15 @@ Instantiates:: [[knowledge/cryptography/primitive/key establishment/key exchange
 > | 4 | | | verifies $\sigma_i$ under $\mathrm{ID}_i$'s public key<br>verifies $\tau_i$<br>outputs $(R, s, \mathrm{ID}_i, k_0)$ |
 >
 > A failed verification aborts the session. The exponents are fresh for every session and erased once $g^{xy}$ is computed, which gives perfect forward secrecy `[Kra03 §5.1]`.
+>
+> `[CK02 Fig. 1]`
 
-> [!remark] What each piece does `[Kra03 §5.1]`
+> [!remark] What each piece does
 > - **The signature** covers both exponentials: it protects the sender's exponential against modification or choice by the attacker, and signing the *peer's* exponential (a fresh value) prevents replay.
 > - **The MAC** covers the sender's *own* identity, under a key derived from $g^{xy}$: it binds the session key to that identity — what defeats [[knowledge/cryptography/cryptanalysis/Man-in-the-Middle Attack#Identity misbinding\|identity misbinding]].
 > - **The keys** $k_0, k_1$ (and $k_2$) are derived from $g^{xy}$ so as to be computationally independent; the MAC key is never the session key.
+>
+> `[Kra03 §5.1]`
 
 > [!remark] Notation in the literature
 > | source | messages | differences |
@@ -61,8 +65,10 @@ Instantiates:: [[knowledge/cryptography/primitive/key establishment/key exchange
 
 ## Security
 
-> [!security] SK-security `[CK02 Thm 3]`
+> [!security] SK-security
 > Assuming the [[knowledge/cryptography/assumptions/Decisional Diffie-Hellman Assumption\|DDH assumption]] in $\mathbb G$, and the security of $\mathsf{sig}$, $\mathsf{mac}$ and $\mathsf{prf}$, protocol $\Sigma_0$ is [[knowledge/cryptography/primitive/key establishment/key exchange/Authenticated Key Exchange#SK-security\|SK-secure]] in the post-specified-peer model. The proof shows the two conditions separately: matching sessions output the same key, and the test-session key is indistinguishable from random (by hybrids, a DDH distinguisher, and reductions to $\mathsf{sig}$, $\mathsf{mac}$ and $\mathsf{prf}$).
+>
+> `[CK02 Thm 3]`
 
 > [!remark] Hashing $g^{xy}$
 > `[CK02]` recommends keying the PRF with $H(g^{xy})$ in practice; security then rests on the hashed Diffie–Hellman (HDH) assumption instead of DDH.
@@ -84,7 +90,7 @@ In one line: BADH has no binding; STS tries to bind by encryption and fails; ISO
 
 ### SIGMA-I
 
-> [!scheme] SIGMA-I — identity protection `[Kra03 §5.2]`
+> [!scheme] SIGMA-I — identity protection
 > | | initiator $A$ | | responder $B$ |
 > | --- | --- | --- | --- |
 > | 1 | | $\xrightarrow{\ g^x\ }$ | |
@@ -92,6 +98,8 @@ In one line: BADH has no binding; STS tries to bind by encryption and fails; ISO
 > | 3 | | $\xrightarrow{\ \{A,\, \mathsf{sig}_A(g^y, g^x),\, \mathsf{mac}_{K_m}(A)\}_{K_e}\ }$ | |
 >
 > The exponentials stay in the clear; identities, signatures and MACs are encrypted under a third key $K_e$ derived from $g^{xy}$ ($k_2$ in `[CK02 §5.3]`). The encryption must resist active attacks, so it includes integrity protection. An optional fourth message from $B$, authenticated under $K_m$, acknowledges completion.
+>
+> `[Kra03 §5.2]`
 
 ### Other variants
 

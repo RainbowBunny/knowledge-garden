@@ -59,12 +59,14 @@ Reference:
 
 ### Confusion and diffusion
 
-> [!remark] What each step does `[Got22]`
+> [!remark] What each step does
 > - The **S-boxes** give confusion: they turn their inputs into very different strings and magnify single-bit changes.
 > - The **permutation** gives diffusion: it spreads the local effect of each S-box over many positions of the next round.
 > - The **key mixing** is what makes it a cipher: without it, anyone could trace the permutation and S-boxes backwards to the input.
 >
 > Together, over several rounds, they aim at the **avalanche effect**: a change of a single input bit should give a totally different output.
+>
+> `[Got22]`
 
 ## Security
 

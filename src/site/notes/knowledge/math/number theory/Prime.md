@@ -10,7 +10,7 @@
 > [!remark]
 > $\text{COMPOSITES} = \{x | x = pq, \text{ for integer } p, q > 1\}$ is in [[knowledge/complexity/complexity class/class/time/Class NP\|Class NP]]
 
-> [!proposition] 
+> [!proposition]
 Let $p$ be a prime number, and suppose that $p$ divides the product $ab$ of two integers $a$ and $b$. Then $p$ divides at least one of $a$ and $b$. More generally, if $p$ divides a product of integers: $$p \mid a_1 a_2 \cdots a_n$$then $p$ divides at least one of the individual $a_i$.
 
 > [!proposition]
@@ -67,13 +67,13 @@ Specializes [[knowledge/math/algebra/structures/group/Group Order\|Group Order]]
 
 ## Unit and Inverse
 
-> [!proposition] 
+> [!proposition]
 > Let $p$ be a prime. Then every nonzero element $a$ in $\mathbb Z / p \mathbb Z$ has a multiplicative inverse, that is, there is a number $b$ satisfying $ab \equiv 1 \pmod p$. We denoted this value of $b$ by $a^{-1} \pmod p$, or if $p$ has already been specified then simply $a^{-1}$.
 
 > [!definition]
 If $p$ is prime, then the set $\mathbb Z / p \mathbb Z$ of integers modulo $p$ with its addition, subtraction, multiplication, and division rules is a **finite field**. This finite field is often denoted as $\mathbb F_p$. Similarly, we write $\mathbb F_p^*$ interchangeably for the group of units $(\mathbb Z / p \mathbb Z)^*.$
 
-> [!remark] Method for calculating inverse 
+> [!remark] Method for calculating inverse
 >1. $au + bp = 1 \pmod p$ then $a^{-1} = u \pmod p$.
 >2. $a^{-1} \equiv a^{p - 2} \pmod p$.
 
@@ -98,7 +98,7 @@ Specializes [[knowledge/math/algebra/structures/ring/Ring#Unit\|Unit]] to the ri
 > [!definition] Carmichael Numbers
 > Composite numbers having no witnesses.
 
-> [!proposition] 
+> [!proposition]
 > Let $p$ be an odd prime and write $$p - 1 = 2^k q \quad \text{with } q \text{ odd}$$
 > Let $a$ be any number not divisible by $p$. Then one of the following two condition is true:
 > 1. $a^q$ is congruent to $1$ modulo $p$.

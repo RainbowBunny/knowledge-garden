@@ -25,8 +25,10 @@ Reference:
 
 ## Property
 
-> [!remark] Conjugacy of complements `[ConSZ Rem 5]`
+> [!remark] Conjugacy of complements
 > The second part of the theorem says that any two subgroups of order $b$ in $G$ are conjugate. Conrad omits its proof and cites D. J. S. Robinson, _A Course in the Theory of Groups_, pp. 254–255.
+>
+> `[ConSZ Rem 5]`
 
 > [!remark] In the language of extensions
 > Every extension $1 \to N \to G \to Q \to 1$ with $\gcd(|N|, |Q|) = 1$ splits ([[knowledge/math/algebra/structures/group/extension/Short Exact Sequence of Groups#Splitting\|Short Exact Sequence of Groups#Splitting]], [[knowledge/math/algebra/structures/group/extension/Group Extension\|Group Extension]]).

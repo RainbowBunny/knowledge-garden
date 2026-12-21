@@ -34,7 +34,7 @@ Index for `math/topology/`. The notes follow Munkres, *Topology*, Chapter 2, so 
 ## Examples
 
 - [[knowledge/math/topology/example/Topologies on the Real Line\|Topologies on the Real Line]] — standard, lower limit $\mathbb R_\ell$, $K$-topology $\mathbb R_K$, and Lemma 13.4 comparing them
-- [[knowledge/math/geometry/algebraic geometry/Zariski Topology\|Zariski Topology]] — the topology of algebraic geometry
+- [[knowledge/math/algebraic geometry/Zariski Topology\|Zariski Topology]] — the topology of algebraic geometry
 
 ## From set theory
 

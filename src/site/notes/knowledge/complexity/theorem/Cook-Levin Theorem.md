@@ -30,7 +30,10 @@ Reference:
 
 ## Property
 
-> [!proof] Why — computation is local
+> [!intuition] Why
+> Computation is local.
+
+> [!proof] Proof
 > 1. **Membership.** A satisfying assignment is a certificate, checkable in polynomial time, so $\mathsf{SAT} \in$ [[knowledge/complexity/complexity class/class/time/Class NP\|Class NP]].
 > 2. **Hardness.** Let $L \in \mathsf{NP}$ with polynomial-time verifier $M$, and fix $x$. Run $M$ on $(x, u)$ as an **oblivious** machine: one whose head positions at each step depend only on the input length, not on the input. Every Turing machine can be simulated by an oblivious one with polynomial overhead `[AB09 Remark 1.7]`. The computation is a sequence of snapshots $z_1, \dots, z_T$ of constant size, and each $z_i$ is determined by $z_{i-1}$, by the snapshot at the previous visit of the work head, and by one input bit. Each such local rule is a CNF of constant size, so "$u$ makes $M$ accept $x$" becomes a CNF $\varphi_x$ of polynomial size, computable from $x$ in polynomial time, and $x \in L \iff \varphi_x \in \mathsf{SAT}$.
 > 3. **3SAT.** A clause $\ell_1 \lor \cdots \lor \ell_k$ with $k > 3$ is replaced by $(\ell_1 \lor \ell_2 \lor z) \land (\neg z \lor \ell_3 \lor \cdots \lor \ell_k)$ with a fresh variable $z$, which preserves satisfiability; repeating gives $\mathsf{SAT} \leq_p \mathsf{3SAT}$ `[AB09 Lemma 2.14]`.

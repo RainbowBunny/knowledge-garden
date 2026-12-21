@@ -7,6 +7,13 @@ Reference:
 - `[PS00]` — D. Pointcheval, J. Stern, _Security Arguments for Digital Signatures and Blind Signatures_, Journal of Cryptology 13(3), 361–396, 2000: §3.3 (Theorem 5; the modified scheme of §3.3.2, Definition 7, Theorems 6 and 7): https://www.di.ens.fr/~pointche/Documents/Papers/2000_joc.pdf
 - `[ElG85]` — T. ElGamal, _A Public Key Cryptosystem and a Signature Scheme Based on Discrete Logarithms_, IEEE Transactions on Information Theory 31, 469–472, 1985 — the original; not read.
 
+## Intuition
+
+> [!intuition] Why
+> The key pair is that of [[knowledge/cryptography/primitive/public-key encryption/scheme/ElGamal Encryption\|ElGamal Encryption]], used the other way round. Only the holder of $a$ can solve the linear equation $H(m) \equiv a r + k s \pmod{p - 1}$ for $s$, while anyone can check it in the exponent, as $g^{H(m)} \equiv y^r r^s \pmod p$, without learning $a$.
+>
+> The scheme matters mostly as an ancestor of [[knowledge/cryptography/primitive/digital signatures/Digital Signature Algorithm\|DSA]], which `[HAC §11.5]` treats alongside it, and for its lesson: the per-signature secret $k$ is as sensitive as the key, since reusing or leaking one $k$ reveals $a$.
+
 ## Scheme
 
 Reference Name: $\mathsf{ElGamalSig}$
@@ -69,10 +76,12 @@ Instantiates:: [[knowledge/cryptography/primitive/digital signatures/Digital Sig
 
 ### Correctness
 
-> [!property] $\mathsf{ElGamalSig}$ Correctness `[HAC Alg 11.64]`
+> [!property] $\mathsf{ElGamalSig}$ Correctness
 > Multiplying the signing equation by $k$ gives $H(m) \equiv a r + k s \pmod{p - 1}$, so
 > $$g^{H(m)} \equiv g^{a r + k s} \equiv (g^a)^r (g^k)^s \equiv y^r r^s \pmod p,$$
 > and $1 \leq r \leq p - 1$ since $r \in \mathbb Z_p^*$.
+>
+> `[HAC Alg 11.64]`
 
 ## Security
 
@@ -82,26 +91,34 @@ Instantiates:: [[knowledge/cryptography/primitive/digital signatures/Digital Sig
 
 ## Cryptanalysis
 
-> [!attack] Reusing $k$ reveals the key `[HAC Note 11.66]`
+> [!attack] Reusing $k$ reveals the key
 > Two signatures $(r, s_1)$ on $m_1$ and $(r, s_2)$ on $m_2$ with the same $k$ satisfy
 > $$(s_1 - s_2) \, k \equiv H(m_1) - H(m_2) \pmod{p - 1}.$$
 > If $s_1 - s_2 \not\equiv 0 \pmod{p - 1}$, this gives $k = (s_1 - s_2)^{-1} \big(H(m_1) - H(m_2)\big) \bmod (p - 1)$, and then $a$, as below.
+>
+> `[HAC Note 11.66]`
 
 > [!attack] A known $k$ reveals the key
 > The signing equation reads $a r \equiv H(m) - k s \pmod{p - 1}$. If $\gcd(r, p - 1) = 1$, then
 > $$a = r^{-1} \big(H(m) - k s\big) \bmod (p - 1);$$
 > otherwise it leaves $\gcd(r, p - 1)$ candidates for $a$, each checked against $y = g^a$. So $k$ must stay secret as well as fresh — `[HAC Alg 11.64]` calls it a random *secret* integer.
 
-> [!attack] Without the hash — existential forgery `[HAC Note 11.66]` `[PS00 Thm 5]`
+> [!attack] Without the hash — existential forgery
 > If $m$ is signed directly, $s = k^{-1}(m - a r) \bmod (p - 1)$. Pick $u, v$ with $\gcd(v, p - 1) = 1$ and set
 > $$r = g^u y^v \bmod p, \qquad s = -r v^{-1} \bmod (p - 1);$$
 > then $(r, s)$ is a valid signature on $m = s u \bmod (p - 1)$, a message the forger does not choose. Hashing the message blocks this.
+>
+> `[HAC Note 11.66]` `[PS00 Thm 5]`
 
-> [!attack] Skipping the check $1 \leq r \leq p - 1$ `[HAC Note 11.66]`
+> [!attack] Skipping the check $1 \leq r \leq p - 1$
 > From one valid signature $(r, s)$ on $m$, a forger signs any $m'$: $u = H(m') \, H(m)^{-1} \bmod (p - 1)$, $s' = s u \bmod (p - 1)$, and $r'$ from the Chinese remainder theorem with $r' \equiv r u \pmod{p - 1}$ and $r' \equiv r \pmod p$. Then $y^{r'} r'^{s'} \equiv (y^r r^s)^u \equiv g^{H(m')} \pmod p$. Such an $r'$ is in general larger than $p - 1$, which the check rejects.
+>
+> `[HAC Note 11.66]`
 
-> [!attack] Weak generators `[HAC Note 11.67]`
+> [!attack] Weak generators
 > When $p \equiv 1 \pmod 4$ and $g$ is a generator for which logarithms are easy in a subgroup, a forger can produce signatures with a specially chosen $r$. Taking $g$ to generate a subgroup of $\mathbb Z_p^*$ of prime order avoids it.
+>
+> `[HAC Note 11.67]`
 
 ## Related
 

@@ -78,7 +78,7 @@ Instantiates:: [[knowledge/cryptography/verifiable computing/commitment/Commitme
 > $$\mathsf{Adv}^\mathsf{hide}_\mathsf{Ped}(\mathcal A) = 0.$$
 > `[BBB+18 §2.1]` states perfect hiding for the vector form below, of which this is the case $n = 1$.
 
-> [!proof]
+> [!proof] Proof
 > $\mathbb G$ has prime order, so a nonzero $A_\mathrm{hide}$ generates it and $r \mapsto r A_\mathrm{hide}$ is a bijection $\mathbb Z_p \to \mathbb G$. For uniform $r$, $\mathrm{cm} = \mathbf m A_\mathrm{com} + r A_\mathrm{hide}$ is then uniform on $\mathbb G$ for every $\mathbf m$: Game 0 and Game 1 send identically distributed $\mathrm{cm}$. This is the argument of `[DN08 Ex 7]`: multiplying a uniform element of the subgroup by $y^m$ leaves it uniform.
 
 > [!remark] The zero generator
@@ -89,7 +89,7 @@ Instantiates:: [[knowledge/cryptography/verifiable computing/commitment/Commitme
 > [!security] Computational binding under discrete logarithms
 > If the [[knowledge/cryptography/assumptions/Discrete-Logarithm Assumption#Claim\|discrete-logarithm assumption]] holds in $\mathbb G$, then $\mathsf{Ped}$ is [[knowledge/cryptography/verifiable computing/commitment/Commitment Scheme#Binding\|computationally binding]] `[BBB+18 §2.1]`: from a binding adversary $\mathcal A$, the reduction $\mathcal B$ below computes $\log_{A_\mathrm{com}} A_\mathrm{hide}$ whenever $\mathcal A$ wins.
 
-> [!proof] Reduction $\mathcal B$
+> [!proof] Proof — reduction $\mathcal B$
 > | | DL challenger | | reduction $\mathcal B$ | | adversary $\mathcal A$ |
 > | --- | --- | --- | --- | --- | --- |
 > | 1 | $x \xleftarrow{\$} \mathbb Z_p$<br>$H = x\, G$ for a generator $G$ | $\xrightarrow{\ G,\, H\ }$ | $A_\mathrm{com} = G$<br>$A_\mathrm{hide} = H$<br>$\mathrm{pp} = (\mathbb G, p, A_\mathrm{com}, A_\mathrm{hide})$ | $\xrightarrow{\ \mathrm{pp}\ }$ | |

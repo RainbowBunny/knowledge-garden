@@ -22,9 +22,11 @@ Reference:
 > - If $p = 2$ and $G$ is nonabelian: $G \cong D_4$ or $Q_8$ `[ConP3 Thm 2.1]`.
 > - If $p$ is odd and $G$ is nonabelian: $G \cong \mathrm{Heis}(\mathbb Z/(p))$ or $G \cong G_p$ `[ConP3 Thm 3.4]`.
 
-> [!example] The two nonabelian groups for odd $p$ `[ConP3 §3]`
+> [!example] The two nonabelian groups for odd $p$
 > - $\mathrm{Heis}(\mathbb Z/(p))$: the upper unitriangular matrices $\begin{pmatrix} 1 & a & b \\ 0 & 1 & c \\ 0 & 0 & 1 \end{pmatrix}$ with $a, b, c \in \mathbb Z/(p)$. Every nonidentity element has order $p$.
 > - $G_p$: the matrices $\begin{pmatrix} m & b \\ 0 & 1 \end{pmatrix}$ with $b \in \mathbb Z/(p^2)$ and $m \in (\mathbb Z/(p^2))^\times$, $m \equiv 1 \bmod p$. It has elements of order $p^2$; the source notes it has no standard name.
+>
+> `[ConP3 §3]`
 
 ## Property
 

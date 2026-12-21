@@ -24,7 +24,7 @@ Reference:
 
 ## Property
 
-> [!proof] Where it comes from
+> [!proof] Proof — where it comes from
 > Start from an uncountable well-ordered set $B$, which exists by the [[knowledge/math/set theory/choice/Well-Ordering Theorem\|Well-Ordering Theorem]] `[Mun00 §10 Cor]`. In $\{1, 2\} \times B$ with the [[knowledge/math/set theory/order/Dictionary Order\|Dictionary Order]], the section by any $(2, b)$ contains the uncountable set $\{1\} \times B$. Let $\Omega$ be the smallest element whose section is uncountable, and $A = S_\Omega \cup \{\Omega\}$.
 
 > [!remark] Choice is more than needed

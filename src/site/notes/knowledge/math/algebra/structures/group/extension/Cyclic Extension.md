@@ -32,13 +32,15 @@ Reference:
 >
 > `[AGW16 Def 1]` states only $\tau^n = \gamma_v$; `[AGW16 §1.1]` derives $\tau(v) = v$ for every type that comes from a group. The second condition is needed for the construction below — see the remark.
 
-> [!remark] The type of a cyclic extension `[AGW16 §1.1]`
+> [!remark] The type of a cyclic extension
 > Let $G/N = \langle aN \rangle$ have order $n$. Put $\tau(x) = axa^{-1}$ for $x \in N$, and $v = a^n \in N$. Then
 > - $\tau \in \mathrm{Aut}(N)$, because $N$ is normal;
 > - $\tau(v) = a\, a^n a^{-1} = v$;
 > - $\tau^n(x) = a^n x a^{-n} = vxv^{-1}$.
 >
 > So $(N, n, \tau, v)$ is an extension type, and $G = \langle N, a \mid axa^{-1} = \tau(x)\ (x \in N),\ a^n = v \rangle$.
+>
+> `[AGW16 §1.1]`
 
 ## Property
 
@@ -104,7 +106,10 @@ Reference:
 > - For $N$ finite abelian and $i$ prime to $|N|$: $(N, n, \tau, v)$ and $(N, n, \tau, v^i)$ are conjugate `[AGW16 Lemma 6]`.
 > - For $i$ prime to $n$: $(N, n, \tau, v)$ is equivalent to $(N, n, \tau^i, v^i)$ `[AGW16 Lemma 11]`.
 
-> [!proof] Why the second move — replace the generator $a$ by $b = xa$
+> [!intuition] Why
+> Replace the generator $a$ by $b = xa$.
+
+> [!proof] Proof — the second move
 > $b$ also generates $G/N$. Conjugation by $b$ is $\gamma_x \circ \tau$, and $b^n = \mathcal N_{\tau, n}(x)\, a^n = \mathcal N_{\tau, n}(x)\, v$ by the lemma. So the same group has the second type for the generator $b$. Likewise $a^i$ generates $G/N$ when $i$ is prime to $n$, which gives the last move.
 
 ## Example

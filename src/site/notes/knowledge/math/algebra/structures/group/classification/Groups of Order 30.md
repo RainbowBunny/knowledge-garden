@@ -13,10 +13,6 @@ Reference:
 > - $G$: a [[knowledge/math/algebra/structures/group/Group\|Group]] of order $30 = 2 \cdot 3 \cdot 5$.
 >
 > ---
-> ### Condition
-> - None.
->
-> ---
 > ### Property
 > - $G$ has normal Sylow 3- and Sylow 5-subgroups `[ConSylApp Thm 5.9]`.
 > - $G$ is isomorphic to exactly one of
@@ -25,7 +21,10 @@ Reference:
 
 ## Property
 
-> [!proof] Why — a normal cyclic subgroup of index 2
+> [!intuition] Why
+> A normal cyclic subgroup of index 2.
+
+> [!proof] Proof
 > 1. **One of $P_3$, $P_5$ is normal.** By the [[knowledge/math/algebra/structures/group/subgroup/Sylow Theorems\|Sylow Theorems]], $n_3 \in \{1, 10\}$ and $n_5 \in \{1, 6\}$. If $n_3 = 10$ and $n_5 = 6$, there would be $10 \cdot 2 = 20$ elements of order 3 and $6 \cdot 4 = 24$ of order 5 ([[knowledge/math/algebra/structures/group/subgroup/Sylow Subgroup#Property\|Sylow Subgroup#Property]]), and $1 + 20 + 24 = 45 > 30$.
 > 2. **$H = P_3 P_5$ is a cyclic normal subgroup of order 15.** One of $P_3$, $P_5$ is normal, so $H$ is a subgroup, of order 15 since $P_3 \cap P_5 = \{e\}$ ([[knowledge/math/algebra/structures/group/subgroup/Normalizer#Products of subgroups\|Normalizer#Products of subgroups]]). It has index 2, so it is normal, and it is cyclic ([[knowledge/math/algebra/structures/group/classification/Groups of Order pq\|Groups of Order pq]]: $5 \not\equiv 1 \bmod 3$). Its Sylow subgroups $P_3$, $P_5$ are characteristic in $H$, hence normal in $G$.
 > 3. **$G \cong C_{15} \rtimes C_2$.** A Sylow 2-subgroup $\langle y \rangle \cong C_2$ is a complement to $H = \langle x \rangle$, and $yxy^{-1} = x^k$ with $k^2 \equiv 1 \bmod 15$ ([[knowledge/math/algebra/structures/group/extension/Semidirect Product\|Semidirect Product]]).

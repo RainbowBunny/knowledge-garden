@@ -28,7 +28,10 @@ Reference:
 
 ## Property
 
-> [!proof] Why — count elements, then pass through $QR$
+> [!intuition] Why
+> Count elements, then pass through $QR$.
+
+> [!proof] Proof
 > Suppose $n_r > 1$. Since $n_r \mid pq$ and $n_r \equiv 1 \bmod r$ with $p, q < r$, $n_r = pq$, which gives $pq(r - 1)$ elements of order $r$ ([[knowledge/math/algebra/structures/group/subgroup/Sylow Subgroup#Property\|Sylow Subgroup#Property]]). If also $n_q > 1$, then $n_q \mid pr$, $n_q \equiv 1 \bmod q$ and $p < q$ force $n_q \geq r$, which gives at least $r(q - 1)$ elements of order $q$. Then
 > $$pq(r - 1) + r(q - 1) = pqr + r(q - 1) - pq > pqr,$$
 > since $r(q - 1) \geq (q + 1)(q - 1) > q(q - 1) \geq pq$. So $n_q = 1$ and the Sylow $q$-subgroup $Q$ is normal. In $G/Q$, of order $pr$, the Sylow $r$-subgroup is normal ([[knowledge/math/algebra/structures/group/classification/Groups of Order pq\|Groups of Order pq]]); its preimage $QR$ is a normal subgroup of order $qr$. In $QR$, $R$ is the unique Sylow $r$-subgroup, hence preserved by every automorphism of $QR$, so normal in $G$: against $n_r > 1$.

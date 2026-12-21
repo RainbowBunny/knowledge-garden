@@ -26,7 +26,7 @@ Reference:
 
 ## Security
 
-> [!security] A computational UHF `[BS §7.2.2]`
+> [!security] A computational UHF
 > **Scope**
 > - $PF$: extendable and prefix-free secure over $(\mathcal K, \mathcal X^{\leq \ell + 1}, \mathcal Y)$; $|\mathcal Y|$ super-poly; $|\mathcal X| > 1$.
 > - $\mathcal A$: a [[knowledge/cryptography/special function/hash function/Universal Hash Function#Secure Universal Hash Function\|UHF adversary]] against $H$.
@@ -35,8 +35,10 @@ Reference:
 > **Property**
 > There is a [[knowledge/cryptography/special function/pseudorandom function/Pseudorandom Function#Secure Prefix-free PRF\|prefix-free PRF adversary]] $\mathcal B$, an elementary wrapper around $\mathcal A$ that makes two queries, with
 > $$\mathsf{Adv}^{\mathsf{uhf}}_{H}(\mathcal A) \leq \mathsf{Adv}^{\mathsf{prf\text{-}pf}}_{PF}(\mathcal B) + \frac{1}{|\mathcal Y|}.$$
+>
+> `[BS §7.2.2]`
 
-> [!security] A multi-query UHF `[BS §7.2.2]`
+> [!security] A multi-query UHF
 > **Scope**
 > - $PF$: as above, with $|\mathcal X|$ super-poly as well.
 > - $Q$: a bound with $|\mathcal X| > \ell Q$.
@@ -46,12 +48,14 @@ Reference:
 > **Property**
 > There is a $Q$-query prefix-free PRF adversary $\mathcal B$, an elementary wrapper around $\mathcal A$, with
 > $$\mathsf{Adv}^{\mathsf{muhf}}_{H}(\mathcal A) \leq \mathsf{Adv}^{\mathsf{prf\text{-}pf}}_{PF}(\mathcal B) + \frac{Q^2}{2 |\mathcal Y|}.$$
+>
+> `[BS §7.2.2]`
 
 ## Example
 
 ### CBC and cascade
 
-> [!corollary] CBC and cascade are computational UHFs `[BS §7.2.2]`
+> [!corollary] CBC and cascade are computational UHFs
 > **Scope**
 > - $F$: a [[knowledge/cryptography/special function/pseudorandom function/Pseudorandom Function#Secure PRF\|secure PRF]] over $(\mathcal K, \mathcal X, \mathcal Y)$; messages in $\mathcal X^{\leq \ell}$, $\ell$ poly-bounded.
 > - $F_\mathrm{CBC}$: the [[knowledge/cryptography/special function/pseudorandom function/Pseudorandom Function#CBC Construction\|CBC construction]], with $\mathcal Y = \mathcal X$ of super-poly size.
@@ -65,6 +69,8 @@ Reference:
 > $$\mathsf{Adv}^{\mathsf{muhf}}_{F^*}(\mathcal A) \leq Q (\ell + 1) \cdot \mathsf{Adv}^{\mathsf{prf\text{-}pf}}_{F}(\mathcal B_2) + \frac{Q^2}{2 |\mathcal Y|}.$$
 >
 > `⚠️ CLAUDE – verify:` $F$ is assumed only to be a secure PRF, and the terms $Q^2 (\ell + 1)^2$ and $Q (\ell + 1)$ look like the losses of turning a secure $F$ into a prefix-free secure $F_\mathrm{CBC}$ or $F^*$. If so, $\mathcal B_1, \mathcal B_2$ are PRF adversaries and both bounds should read $\mathsf{Adv}^{\mathsf{prf}}_{F}$. Check against the book.
+>
+> `[BS §7.2.2]`
 
 ## Related
 

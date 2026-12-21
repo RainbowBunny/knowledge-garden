@@ -65,10 +65,12 @@ Instantiates:: [[knowledge/cryptography/verifiable computing/commitment/Commitme
 
 ## Security
 
-> [!security] Statistical hiding and computational binding `[KTX08 Lemma 3.1]`
+> [!security] Statistical hiding and computational binding
 > Under the conditions of Parameters, if $\mathrm{SIS}_{q, m, \sqrt m}$ is hard on average ([[knowledge/cryptography/assumptions/lattice-based/SIS/Short Integer Solution#Search Variant\|Short Integer Solution#Search Variant]]), then $\mathsf{KTX}$ is a statistically [[knowledge/cryptography/verifiable computing/commitment/Commitment Scheme#Hiding\|hiding]] and computationally [[knowledge/cryptography/verifiable computing/commitment/Commitment Scheme#Binding\|binding]] commitment scheme in the trusted-setup model.
 > - **Binding** — two valid openings $(\mathbf m, \mathbf r) \neq (\mathbf m', \mathbf r')$ of one $\mathrm{cm}$ are a collision of $\mathbf x \mapsto \mathbf A \mathbf x \bmod q$ on $\{0, 1\}^m$, so $\mathbf z = (\mathbf r - \mathbf r', \mathbf m - \mathbf m')$ is nonzero, has $\lVert \mathbf z \rVert \leq \sqrt m$, and satisfies $\mathbf A \mathbf z = \mathbf 0 \bmod q$ — see [[knowledge/cryptography/special function/hash function/scheme/Ajtai Hash Function\|Ajtai Hash Function]].
 > - **Hiding** — for all but a $q^{-n}$ fraction of matrices $\mathbf A$, the commitment of any message is within statistical distance $q^{-n}$ of uniform on $\mathbb Z_q^n$ (a random-subset-sum argument that `[KTX08]` takes from Regev).
+>
+> `[KTX08 Lemma 3.1]`
 
 ## Variant
 

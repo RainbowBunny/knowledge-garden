@@ -29,14 +29,16 @@ Reference:
 
 ### Keying options of E-D-E
 
-> [!property] E-D-E with repeated keys `[HAC Def 7.32]` `[FIPS46-3]`
+> [!property] E-D-E with repeated keys
 > - $k_1, k_2, k_3$ independent: **three-key** triple encryption.
 > - $k_3 = k_1$: **two-key** triple encryption.
 > - $k_1 = k_2 = k_3$: the middle decryption cancels the first encryption, and E-D-E is single encryption — so one implementation serves both.
+>
+> `[HAC Def 7.32]` `[FIPS46-3]`
 
 ## Security
 
-> [!attack] Double encryption — meet in the middle `[BS §4.2.3]` `[HAC Fact 7.33]`
+> [!attack] Double encryption — meet in the middle
 > **Scope**
 > - $\mathcal E$: a block cipher over $(\mathcal K, \mathcal X)$.
 > - $(x_i, y_i)$, $i = 1, \dots, Q$: plaintext–ciphertext pairs under $\mathsf{Enc}_2$.
@@ -47,7 +49,7 @@ Reference:
 > $$y_i = \mathsf{Enc}_2((k_1, k_2), x_i) \quad \text{for all } i = 1, \dots, Q,$$
 > in time dominated by $2Q \cdot |\mathcal K|$ evaluations of $\mathsf{Enc}$ and $\mathsf{Dec}$ `[BS §4.2.3]`: tabulate $\mathsf{Enc}(k_1, x_1)$ for every $k_1$, then look up $\mathsf{Dec}(k_2, y_1)$ for every $k_2$ and check the matches on the other pairs. For a $k$-bit key this is about $2^k$ operations and $2^k$ storage `[HAC Fact 7.33]` — for double DES, $2^{56}$ time and space instead of $2^{112}$ time `[HAC Ex 7.36]`. So 2E is no more secure than $\mathcal E$ against exhaustive search.
 
-> [!security] Triple encryption in the ideal cipher model `[BS §4.2.3]`
+> [!security] Triple encryption in the ideal cipher model
 > **Scope**
 > - $\mathcal E$: an ideal block cipher over $(\mathcal K, \mathcal X)$.
 > - $\mathcal A$: an adversary against 3E making at most $Q$ queries, standard and ideal-cipher together.
@@ -58,6 +60,8 @@ Reference:
 > $$\mathsf{Adv}^{\mathsf{prp\text{-}ic}}_{3\mathcal E}(\mathcal A) \leq C_1 L \frac{Q^2}{|\mathcal K|^3} + C_2 \frac{Q^{2/3}}{|\mathcal K|^{2/3} |\mathcal X|^{1/3}} + C_3 \frac{1}{|\mathcal K|}.$$
 >
 > For DES parameters — 56-bit keys, 64-bit blocks — the advantage stays small until about $2^{78}$ queries `[BR06]`.
+>
+> `[BS §4.2.3]`
 
 ## Example
 

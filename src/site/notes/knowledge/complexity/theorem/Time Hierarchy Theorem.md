@@ -29,7 +29,10 @@ Reference:
 
 ## Property
 
-> [!proof] Why — diagonalization through the universal machine
+> [!intuition] Why
+> Diagonalization through the universal machine.
+
+> [!proof] Proof
 > Let $D$ be the machine that, on input $x$, runs the [[knowledge/computability/computing model/turing machine/Universal Turing Machine\|universal machine]] on $(x, x)$ for $g(|x|)$ steps and outputs the opposite answer, or $0$ if the simulation has not finished. $D$ runs in time $O(g)$. If a machine $M$ decided the same language in time $c f(n)$, then for a long enough $x$ encoding $M$, the universal machine finishes simulating $M$ on $x$ within $C c f \log f < g$ steps, and $D(x) \neq M(x)$. The $\log f$ in the hypothesis is the universal machine's $C T \log T$ overhead. `[AB09 §3.1]`
 
 > [!remark] Sipser's form

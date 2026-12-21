@@ -30,8 +30,10 @@ Reference:
 
 ## Property
 
-> [!remark] How `[AGW16]` classifies the nonabelian ones
+> [!remark] How classifies the nonabelian ones
 > Each nonabelian group of order $p^4$ is shown to realize exactly one of ten [[knowledge/math/algebra/structures/group/extension/Cyclic Extension\|extension types]] $(\tau, v)$, listed in their Table 2, with $\tau$ an automorphism of an abelian normal subgroup of order $p^3$ written as a matrix. Their Main Theorem is valid for odd $p$ only; for $p = 2$ they defer to M. Wild's classification of the 14 groups of order 16. The original classification is Hölder's `[Höl93]`.
+>
+> `[AGW16]`
 
 ## Related
 

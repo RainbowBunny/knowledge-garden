@@ -31,11 +31,16 @@ Reference:
 
 ## Property
 
-> [!proof] Why — a normal Sylow $q$-subgroup and its automorphisms
+> [!intuition] Why
+> A normal Sylow $q$-subgroup and its automorphisms.
+
+> [!proof] Proof
 > $n_q \mid p$ and $n_q \equiv 1 \bmod q$ with $p < q$ force $n_q = 1$, so the Sylow $q$-subgroup $Q \cong C_q$ is normal `[ConSylApp Thm 5.2]` ([[knowledge/math/algebra/structures/group/subgroup/Sylow Theorems\|Sylow Theorems]]). A Sylow $p$-subgroup $P \cong C_p$ meets $Q$ trivially and $|PQ| = pq$, so $G \cong C_q \rtimes_\varphi C_p$ for some $\varphi : C_p \to \mathrm{Aut}(C_q) \cong C_{q-1}$ ([[knowledge/math/algebra/structures/group/extension/Semidirect Product#Internal semidirect product\|Semidirect Product#Internal semidirect product]]). The image of $\varphi$ has order dividing $\gcd(p, q - 1)$. If $p \nmid q - 1$, then $\varphi$ is trivial and $G \cong C_q \times C_p \cong C_{pq}$. If $p \mid q - 1$, the nontrivial $\varphi$ all have the same image, the subgroup of order $p$ of the cyclic group $\mathrm{Aut}(C_q)$, and differ by an automorphism of $C_p$; so they give one group `[ConSD Lemma 6.2, Thm 6.3]`.
 
-> [!remark] As a matrix group `[ConCauApp Thm 3.8]`
+> [!remark] As a matrix group
 > Conrad realizes the nonabelian group as the matrices $\begin{pmatrix} x & y \\ 0 & 1 \end{pmatrix}$ with $x, y \in \mathbb Z/(q)$ and $x^p = 1$.
+>
+> `[ConCauApp Thm 3.8]`
 
 > [!corollary] Order $2p$ — cyclic or dihedral
 > **Scope**
@@ -49,11 +54,13 @@ Reference:
 
 ## Example
 
-> [!example] Small orders `[Mil25 table]`
+> [!example] Small orders
 > - Order 6: $C_6$ and $S_3 \cong D_3$.
 > - Order 10: $C_{10}$ and $D_5$.
 > - Order 15: only $C_{15}$, since $5 \not\equiv 1 \bmod 3$ `[ConSylApp Thm 4.5]`.
 > - Order 21: two groups, since $7 \equiv 1 \bmod 3$.
+>
+> `[Mil25 table]`
 
 ## Related
 

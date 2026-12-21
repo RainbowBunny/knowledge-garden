@@ -19,10 +19,6 @@ Reference:
 > - $\rho$: a function assigning to each function $f$ from a nonempty section $\{1, \dots, n\}$ of $\mathbb Z_{>0}$ into $A$ an element $\rho(f) \in A$.
 >
 > ---
-> ### Condition
-> - None.
->
-> ---
 > ### Property
 > There is a unique function $h : \mathbb Z_{>0} \to A$ with
 > $$h(1) = a_0,$$
@@ -32,7 +28,10 @@ Reference:
 
 ## Property
 
-> [!proof] Why — glue the partial solutions
+> [!intuition] Why
+> Glue the partial solutions.
+
+> [!proof] Proof
 > 1. For each $n$ there is a function on $\{1, \dots, n\}$ satisfying the formula wherever it is defined, by induction on $n$ `[Mun00 Lemma 8.1]`.
 > 2. Two such partial functions agree on their common domain, by induction `[Mun00 Lemma 8.2]`.
 > 3. Their union is a function on $\mathbb Z_{>0}$ satisfying the formula, and it is the only one `[Mun00 Thm 8.3]`.

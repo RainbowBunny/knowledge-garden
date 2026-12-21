@@ -31,7 +31,10 @@ Reference:
 
 ## Property
 
-> [!proof] Why — there is no least counterexample
+> [!intuition] Why
+> There is no least counterexample.
+
+> [!proof] Proof
 > If $J \setminus J_0 \neq \emptyset$, it has a smallest element $\alpha$. Every $x < \alpha$ lies in $J_0$, so $S_\alpha \subseteq J_0$, so $\alpha \in J_0$: a contradiction.
 
 > [!remark] The base case is inside the hypothesis

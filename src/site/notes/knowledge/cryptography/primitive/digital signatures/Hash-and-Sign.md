@@ -31,8 +31,10 @@ Reference:
 >
 > `[BS §13.2]` `[Rey9 §9.4]`
 
-> [!remark] Why it matters `[BS §13.2]`
+> [!remark] Why it matters
 > The new scheme signs much larger messages than the original one, so it suffices to build signatures for a small message space, such as 256-bit strings.
+>
+> `[BS §13.2]`
 
 > [!remark] Notation in the literature
 > `[Rey9 §9.4]` uses a keyed collision-resistant family: the hash index $i$ is chosen at key generation and stored in the public key, and the scheme signs $H_i(m)$.
@@ -46,7 +48,7 @@ Reference:
 
 ## Security
 
-> [!security] Secure, if the scheme is secure and the hash collision resistant `[BS §13.2]` `[Rey9 §9.4]`
+> [!security] Secure, if the scheme is secure and the hash collision resistant
 > **Scope**
 > - $\mathsf{SIG}$: [[knowledge/cryptography/primitive/digital signatures/Digital Signature#Unforgeability\|existentially unforgeable]].
 > - $H$: [[knowledge/cryptography/special function/hash function/Hash Function#Collision Resistance\|collision resistant]].
@@ -56,8 +58,10 @@ Reference:
 > **Property**
 > There are a signature adversary $\mathcal B_\mathsf{SIG}$ and a collision finder $\mathcal B_H$, elementary wrappers around $\mathcal A$, with
 > $$\mathsf{Adv}^{\mathsf{euf\text{-}cma}}_{\mathsf{SIG}'}(\mathcal A) \leq \mathsf{Adv}^{\mathsf{euf\text{-}cma}}_{\mathsf{SIG}}(\mathcal B_\mathsf{SIG}) + \mathsf{Adv}^{\mathsf{cr}}_{H}(\mathcal B_H).$$
+>
+> `[BS §13.2]` `[Rey9 §9.4]`
 
-> [!proof] Why
+> [!proof] Proof
 > A forgery $(m, \sigma)$ on a new $m$ either has $H(m) = H(m_i)$ for some signed $m_i \neq m$ — a collision — or $H(m)$ is new, and $(H(m), \sigma)$ is a forgery against $\mathsf{SIG}$.
 
 ## Related

@@ -30,10 +30,12 @@ Reference:
 
 ## Property
 
-> [!remark] What a construction aims for `[TNLPS26 abstract, §1]`
+> [!remark] What a construction aims for
 > - **Compact** — proof size $O(\log N)$ in the set size $N$, as accumulator-based constructions achieve.
 > - **Post-quantum** — from lattice assumptions.
 > - **Non-interactive without random oracles** — succinct constructions mostly use the [[knowledge/cryptography/verifiable computing/compiler/Fiat-Shamir Transform\|Fiat-Shamir Transform]] in the [[knowledge/cryptography/assumptions/idealized models/Random Oracle Model\|Random Oracle Model]]; a standard-model proof in the CRS model avoids it.
+>
+> `[TNLPS26 abstract, §1]`
 
 ## Example
 

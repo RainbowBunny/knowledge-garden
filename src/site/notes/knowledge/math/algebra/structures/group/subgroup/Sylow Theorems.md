@@ -25,10 +25,12 @@ Reference:
 > - **Counting** — $n_p \mid m$ and $n_p \equiv 1 \bmod p$ `[ConSyl Thm 1.9]`.
 > - **Index** — $n_p = [G : N_G(P)]$ for any $P \in \mathrm{Syl}_p(G)$ ([[knowledge/math/algebra/structures/group/subgroup/Normalizer\|Normalizer]]) `[ConSyl Thm 1.10]`.
 
-> [!remark] Judson's statements `[Jud §15.1]`
+> [!remark] Judson's statements
 > - First (Thm 15.1.4): if $p^r$ divides $|G|$, then $G$ contains a subgroup of order $p^r$.
 > - Second (Thm 15.1.7): all Sylow $p$-subgroups are conjugate.
 > - Third (Thm 15.1.8): $n_p \equiv 1 \bmod p$ and $n_p$ divides $|G|$, weaker than $n_p \mid m$.
+>
+> `[Jud §15.1]`
 
 ## Property
 
@@ -47,7 +49,7 @@ Reference:
 
 ### Why the counting holds
 
-> [!proof] $n_p \equiv 1 \bmod p$, by the fixed-point congruence
+> [!proof] Proof — $n_p \equiv 1 \bmod p$, by the fixed-point congruence
 > Let $P \in \mathrm{Syl}_p(G)$ act by conjugation on $\mathrm{Syl}_p(G)$. A [[knowledge/math/algebra/structures/group/special group/p-Group\|p-Group]] acting on a finite set has $|X| \equiv |\mathrm{Fix}(X)| \bmod p$ `[ConSyl (2.1)]` ([[knowledge/math/algebra/structures/action/Group Action#Property\|Group Action#Property]]). If $Q$ is fixed, then $P \leq N_G(Q)$, so $PQ$ is a $p$-subgroup ([[knowledge/math/algebra/structures/group/subgroup/Normalizer#Products of subgroups\|Normalizer#Products of subgroups]]) containing both; maximality gives $P = PQ = Q$. So $P$ is the only fixed point, and $n_p \equiv 1 \bmod p$. For $n_p \mid m$: $G$ acts transitively on $\mathrm{Syl}_p(G)$ by conjugation, so $n_p = [G : N_G(P)]$, which divides $[G : P] = m$ since $P \leq N_G(P)$.
 
 ## Example

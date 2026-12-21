@@ -32,7 +32,10 @@ Reference:
 
 ## Property
 
-> [!proof] Why — the diagonal set
+> [!intuition] Why
+> The diagonal set.
+
+> [!proof] Proof
 > Given $g : A \to \mathcal P(A)$, let $B = \{a \in A : a \notin g(a)\}$. If $B = g(a_0)$, then $a_0 \in B \iff a_0 \notin g(a_0) = B$, a contradiction; so $B$ is not in the image of $g$. An injection $f : \mathcal P(A) \to A$ would give a surjection $A \to \mathcal P(A)$, sending $f(S)$ to $S$ and everything else to $\emptyset$. Finally $a \mapsto \{a\}$ is an injection, so $|A| \leq |\mathcal P(A)|$.
 
 > [!remark] The shape of Russell's paradox

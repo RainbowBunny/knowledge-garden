@@ -13,10 +13,6 @@ Reference:
 > - $g_1, \dots, g_r$: one element from each conjugacy class with more than one element.
 >
 > ---
-> ### Condition
-> - None.
->
-> ---
 > ### Property
 > $$|G| = |Z(G)| + \sum_{i=1}^r [G : C_G(g_i)],$$
 > where each $[G : C_G(g_i)] > 1$ divides $|G|$ ([[knowledge/math/algebra/structures/group/subgroup/Centralizer\|Centralizer]]).
@@ -33,12 +29,14 @@ Reference:
 > [!remark] An orbit decomposition
 > The class equation is the [[knowledge/math/algebra/structures/action/Group Action#Property\|orbit decomposition]] for $G$ acting on itself by conjugation: the fixed points are $Z(G)$, and the orbit of $g$ has $[G : C_G(g)]$ elements by the orbit–stabilizer theorem ([[knowledge/math/algebra/structures/action/Stabilizer#Property\|Stabilizer#Property]]).
 
-> [!corollary] Consequences for $p$-groups `[ConConj Thm 6.8, Thm 6.9, Cor 6.11]`
+> [!corollary] Consequences for $p$-groups
 > - A nontrivial finite $p$-group has a nontrivial center.
 > - A nontrivial normal subgroup of a nontrivial finite $p$-group meets the center nontrivially.
 > - Every group of order $p^2$ is abelian.
 >
 > See [[knowledge/math/algebra/structures/group/special group/p-Group#Property\|p-Group#Property]] and [[knowledge/math/algebra/structures/group/classification/Groups of Order p Squared\|Groups of Order p Squared]].
+>
+> `[ConConj Thm 6.8, Thm 6.9, Cor 6.11]`
 
 ## Example
 

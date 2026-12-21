@@ -17,10 +17,6 @@ Reference:
 > - [[knowledge/complexity/complexity class/class/space/Class NL\|Class NL]] and its [[knowledge/complexity/complexity class/operator/Complement Class\|complement class]] $\mathsf{coNL}$.
 >
 > ---
-> ### Condition
-> - None.
->
-> ---
 > ### Property
 > $$\mathsf{NL} = \mathsf{coNL}.$$
 >
@@ -28,7 +24,10 @@ Reference:
 
 ## Property
 
-> [!proof] Why — count what is reachable
+> [!intuition] Why
+> Count what is reachable.
+
+> [!proof] Proof
 > [[knowledge/complexity/problem/graph/Vertex Path\|PATH]] is NL-complete, so it suffices to put $\overline{\mathsf{PATH}}$ in $\mathsf{NL}$: a read-once certificate that $t$ is **not** reachable from $s$. Let $C_i$ be the set of vertices reachable from $s$ in at most $i$ steps. A logspace verifier can check, inductively in $i$, a claimed value of $|C_i|$: given $|C_{i-1}|$, it walks through all vertices $v$ and, for each, either a path certifying $v \in C_i$ or, using the certified members of $C_{i-1}$ listed in order, a proof that $v \notin C_i$. With $|C_n|$ certified, it checks that the $|C_n|$ certified reachable vertices do not include $t$. `[AB09 §4.3.2]`
 
 > [!corollary] Nondeterministic space classes are closed under complement

@@ -114,7 +114,7 @@ Instantiates:: [[knowledge/cryptography/verifiable computing/commitment/Commitme
 >
 > ⚠️ CLAUDE – verify: from the identity, $\mathbf m$ is recovered as $([-\mathbf S \;\; \mathbf I] \mathrm{cm} \bmod q) \bmod p$ when $\lVert p \mathbf E \mathbf r + \mathbf m \rVert_\infty < q/2$ and $\lVert \mathbf m \rVert_\infty < p/2$; these conditions are mine, the extraction algorithm itself is in Appendix A.4 of `[TNLPS26]`.
 
-> [!proof]
+> [!proof] Proof
 > $[-\mathbf S \;\; \mathbf I]\, \mathrm{cm} = -\mathbf S \mathbf A \mathbf r + \mathbf B \mathbf r + \mathbf m = -\mathbf S \mathbf A \mathbf r + \mathbf S \mathbf A \mathbf r + p \mathbf E \mathbf r + \mathbf m = p \mathbf E \mathbf r + \mathbf m \bmod q$.
 
 ## Related

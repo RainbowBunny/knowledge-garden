@@ -51,7 +51,7 @@ Reference:
 >
 > `[Mun00 §11 Ex 2]`; `[OLP-Rel Prop rel.25, rel.26]`, which add that [[knowledge/math/set theory/order/Total Order\|total orders]] correspond to [[knowledge/math/set theory/order/Strict Total Order\|strict total orders]].
 
-> [!proof] Why
+> [!proof] Proof
 > - $\prec \cup\, \mathrm{Id}_O$ is reflexive by construction; antisymmetric because $x \prec y$ and $y \prec x$ never both hold ([[knowledge/math/property/relation/Asymmetry\|Asymmetry]]); transitive by cases on which of the two pairs lie on the diagonal.
 > - $\leq \setminus\, \mathrm{Id}_O$ is irreflexive by construction. If $x < y$ and $y < z$, then $x \leq z$; and $x = z$ would give $x \leq y \leq x$, so $x = y$ by [[knowledge/math/property/relation/Antisymmetry\|Antisymmetry]], which is excluded.
 > - Removing and then adding the diagonal changes nothing, because $\prec$ contains no diagonal pair and $\leq$ contains all of them.

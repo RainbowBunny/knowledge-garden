@@ -124,14 +124,18 @@ Instantiates:: [[knowledge/cryptography/primitive/symmetric encryption/block cip
 
 ## Cryptanalysis
 
-> [!attack] Exhaustive key search `[HAC Ex 7.27]`
+> [!attack] Exhaustive key search
 > With one plaintext–ciphertext pair, exhaustive search over the 56-bit key takes $2^{55}$ decryptions on average.
+>
+> `[HAC Ex 7.27]`
 
 > [!remark] Status
 > FIPS 46-3 was withdrawn on 19 May 2005 `[FIPS46-3]`; `[SP800-67]` allows the DEA only as a component of TDEA.
 
-> [!remark] IP and FP `[BS §4.2.1]`
+> [!remark] IP and FP
 > The initial and final permutations have no cryptographic significance. Bit permutations are slow in software and fast in hardware, and one theory is that they were included to slow down software implementations.
+>
+> `[BS §4.2.1]`
 
 ## Variant
 

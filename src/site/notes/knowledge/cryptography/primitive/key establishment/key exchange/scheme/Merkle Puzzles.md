@@ -24,7 +24,7 @@ Instantiates:: [[knowledge/cryptography/primitive/key establishment/key exchange
 > [!definition] Building Blocks
 > - $F$: a strong encryption function — "any function the reader considers powerful" — such as a [[knowledge/cryptography/primitive/symmetric encryption/block cipher/Block Ciphers\|block cipher]]; `[Mer78]` suggests Lucifer. $F_K(m)$ encrypts $m$ under the key $K$.
 
-> [!scheme] Merkle Puzzles `[Mer78, "The Method"]`
+> [!scheme] Merkle Puzzles
 > | | $X$ | | $Y$ |
 > | --- | --- | --- | --- |
 > | 1 | picks $K_1, K_2, \mathrm{CONSTANT}$<br>for $i = 1, \dots, N$:<br>$\mathrm{ID}_i = F_{K_1}(i)$<br>$\mathrm{key}_i = F_{K_2}(\mathrm{ID}_i)$<br>$r_i \xleftarrow{\$} \mathcal K_r$<br>$\mathrm{puzzle}_i = F_{r_i}(\mathrm{key}_i, \mathrm{ID}_i, \mathrm{CONSTANT})$ | $\xrightarrow{\ \mathrm{CONSTANT},\, \mathrm{puzzle}_1, \dots, \mathrm{puzzle}_N\ }$ | |
@@ -32,6 +32,8 @@ Instantiates:: [[knowledge/cryptography/primitive/key establishment/key exchange
 > | 3 | $\mathrm{key}_j = F_{K_2}(\mathrm{ID}_j)$ | | |
 >
 > Both use $\mathrm{key}_j$ as the session key.
+>
+> `[Mer78, "The Method"]`
 
 ## Property
 
@@ -47,13 +49,17 @@ Instantiates:: [[knowledge/cryptography/primitive/key establishment/key exchange
 
 ## Security
 
-> [!security] A quadratic gap against an eavesdropper `[Mer78]`
+> [!security] A quadratic gap against an eavesdropper
 > The eavesdropper sees every puzzle and $\mathrm{ID}_j$, but not which puzzle carries it; it must solve puzzles until it meets $\mathrm{ID}_j$, about $N/2$ of them on average, at $O(N)$ each:
 > $$\text{eavesdropper's work} = O(N^2).$$
 > The gap is a fixed polynomial, not the negligible advantage of the games in [[knowledge/cryptography/primitive/key establishment/key exchange/Key Exchange\|Key Exchange]].
+>
+> `[Mer78]`
 
-> [!remark] Practicality `[DH76 §III]`
+> [!remark] Practicality
 > The cost is "as much in transmission time as in computation": $N$ puzzles cross the channel before one key is agreed. With a one-megabit limit on that overhead the ratio is about $10{,}000$ to $1$, which Diffie and Hellman judged too small for most uses.
+>
+> `[DH76 §III]`
 
 > [!remark] No active adversary
 > The scheme assumes the key channel delivers messages unmodified, and leaves identities to a correct, non-secret codebook ("Some Implications"); `[DH76 §III]` notes that it requires $X$ and $Y$ to verify each other's identities by other means. Against a [[knowledge/cryptography/cryptanalysis/Man-in-the-Middle Attack\|man in the middle]] it offers nothing on its own.

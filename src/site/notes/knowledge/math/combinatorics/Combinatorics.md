@@ -28,7 +28,7 @@
 > [!definition] Permutation
 > Let $S$ be a set containing $n$ distinct objects. A **permutation** of $S$ is an ordered list of the objects in $S$. A permutation of the set $\{1, 2, \dots, n\}$ is simply called a **permutation of** $n$.
 
-> [!proposition] 
+> [!proposition]
 > Let $S$ be a set containing $n$ distinct objects. Then there are exactly $n!$ different permutation of $S$.
 
 > [!definition] $k$-Permutations
@@ -90,7 +90,7 @@
 
 ## Unordered Sampling with Replacement
 
-> [!lemma] 
+> [!lemma]
 > The total number of distinct $k$ samples from an $n$-element set such that repetition is allowed and ordering does not matter is the same as the number of distinct solutions to the equation $$x_1 + x_2 + \dots + x_n = k, \text{where } x_i \in \{0, 1, 2, 3, \dots\}.$$
 
 > [!theorem]
@@ -99,7 +99,7 @@
 > is equal to 
 > $$\binom{n + k - 1}{k} = \binom{n + k - 1}{n - 1}.$$
 
-> [!proof]
+> [!proof] Proof
 > We can represent the equation by the unary representation $x_i$ to get a sequence of $k$ character $1$ and $n - 1$ character $+$
 
 ## Catalan Number
@@ -138,5 +138,4 @@
 
 ### De Bruijn Sequence
 
-> [!definition]
-> A **de Brujin sequence** of order $n$ on a size-$k$ alphabet $A$ is a cyclic sequence in which every possible length-$n$ string on $A$ occurs exactly once as a substring. Such a sequence is denoted by $B(k, n)$ and has length $k^n$.
+Defined, counted and related to the de Bruijn graph in [[knowledge/math/graph/De Bruijn Graph\|De Bruijn Graph]].

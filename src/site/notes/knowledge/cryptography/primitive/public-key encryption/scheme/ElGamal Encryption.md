@@ -6,7 +6,15 @@ Reference:
 - `[Gal12]` — S. D. Galbraith, _Mathematics of Public Key Cryptography_ (CUP 2012), Ch. 20: §20.3 (textbook ElGamal, Figures 20.1 and 20.2), §20.4 (Theorems 20.4.2, 20.4.10, 20.4.11; Lemma 20.4.4; Example 20.4.7; Exercises 20.4.1, 20.4.5): https://www.math.auckland.ac.nz/~sgal018/crypto-book/ch20.pdf
 - `[HAC]` — A. J. Menezes, P. C. van Oorschot, S. A. Vanstone, _Handbook of Applied Cryptography_, CRC Press, 1996, §8.4: Algorithms 8.17 and 8.18, Notes 8.21 and 8.23, §8.4.2: https://cacr.uwaterloo.ca/hac/about/chap8.pdf
 - `[ElG85]` — T. ElGamal, _A Public Key Cryptosystem and a Signature Scheme Based on Discrete Logarithms_, IEEE Transactions on Information Theory 31, 469–472, 1985 — the original; not read.
+- `[BS]` — D. Boneh, V. Shoup, _A Graduate Course in Applied Cryptography_, version 0.6, 2023, the ElGamal encryption scheme of the public-key encryption chapter: https://toc.cryptobook.us/ — that chapter was not available in this pass; the callouts tagged `[BS, not re-checked]` were moved here from [[knowledge/cryptography/primitive/public-key encryption/Public-Key Encryption Scheme (Old)\|Public-Key Encryption Scheme (Old)]], which transcribed them.
 - `[carried]` — kept from the previous version of this note, which followed Hoffstein, Pipher, Silverman, _An Introduction to Mathematical Cryptography_; not re-checked.
+
+## Intuition
+
+> [!intuition] Why
+> In a [[knowledge/cryptography/primitive/key establishment/key exchange/scheme/Diffie-Hellman Key Exchange\|Diffie-Hellman Key Exchange]] two parties who publish $g^a$ and $g^r$ share $g^{ar}$, which an eavesdropper cannot compute if CDH is hard. ElGamal turns the exchange into public-key encryption: the receiver's public key $y = g^a$ is her half, published once, and the sender makes a fresh half $g^r$ for every message and uses $y^r = g^{ar}$ as a one-time mask on $m$.
+>
+> The fresh $r$ makes encryption randomized, so the same message encrypts differently each time, as IND-CPA requires. The costs are a ciphertext twice the size of the message and malleability: anyone can multiply the masked message by a known factor.
 
 ## Scheme
 
@@ -63,8 +71,10 @@ Instantiates:: [[knowledge/cryptography/primitive/public-key encryption/Public-K
 
 ### Correctness
 
-> [!property] $\mathsf{ElGamal}$ Correctness `[HAC Alg 8.18]`
+> [!property] $\mathsf{ElGamal}$ Correctness
 > $$c_2 \cdot c_1^{-a} = m \, y^r \, g^{-ar} = m \, g^{ar} g^{-ar} = m.$$
+>
+> `[HAC Alg 8.18]`
 
 ### Multiplicative homomorphism
 
@@ -80,46 +90,58 @@ Instantiates:: [[knowledge/cryptography/primitive/public-key encryption/Public-K
 
 ## Security
 
-> [!security] One-way under passive attack iff CDH `[Gal12 Thm 20.4.2]`
+> [!security] One-way under passive attack iff CDH
 > **Scope**
 > - $\mathsf{ElGamal}$ over $\mathbb G$; an adversary that sees $\mathrm{pk}$ and one ciphertext.
 >
 > ---
 > **Property**
 > Recovering $m$ — [[knowledge/cryptography/primitive/public-key encryption/Public-Key Encryption Scheme#One-wayness\|one-wayness]] under chosen-plaintext attack — is equivalent to the [[knowledge/cryptography/assumptions/Computational Diffie-Hellman Assumption\|CDH problem]] in $\mathbb G$.
+>
+> `[Gal12 Thm 20.4.2]`
 
-> [!security] IND-CPA iff DDH `[Gal12 Thm 20.4.10]`
+> [!security] IND-CPA iff DDH
 > **Scope**
 > - $\mathsf{ElGamal}$ with message space $\mathcal M = \mathbb G = \langle g \rangle$.
 >
 > ---
 > **Property**
 > It is [[knowledge/cryptography/primitive/public-key encryption/property/Indistinguishability under Chosen-Plaintext Attack\|IND-CPA]] secure iff the [[knowledge/cryptography/assumptions/Decisional Diffie-Hellman Assumption\|DDH problem]] is hard in $\mathbb G$.
+>
+> `[Gal12 Thm 20.4.10]`
 
-> [!proof] Why DDH suffices
+> [!proof] Proof — DDH suffices
 > The adversary sees $(y, c_1, c_2) = (g^a, g^r, m_b \, g^{ar})$, and $(g^a, g^r, g^{ar})$ is a DDH triple. Replace $g^{ar}$ by $g^z$ with $z$ uniform: $c_2 = m_b \, g^z$ is then uniform in $\mathbb G$ whatever $b$ is, so the adversary has advantage $0$. Any advantage in the real game is therefore an advantage in telling DDH triples from random ones.
 
 ## Cryptanalysis
 
-> [!attack] Malleability — a decryption oracle decrypts every ciphertext `[Gal12 Lemma 20.4.4]`
+> [!attack] Malleability — a decryption oracle decrypts every ciphertext
 > Given a target $c = (c_1, c_2)$, ask the oracle to decrypt $(c_1, c_2 \cdot g) \neq c$. It returns $m g$; divide by $g$. So $\mathsf{ElGamal}$ is not even one-way under an adaptive chosen-ciphertext attack, let alone IND-CCA; the hashed variant below fails in the same way `[Gal12 Ex 20.4.5]`.
+>
+> `[Gal12 Lemma 20.4.4]`
 
-> [!attack] Reusing the randomness `[HAC Note 8.23]`
+> [!attack] Reusing the randomness
 > Two ciphertexts made with the same $r$ share $c_1$, and
 > $$c_2 / c_2' = m / m',$$
 > so whoever knows $m$ learns $m'$. A predictable $r$ — one drawn from a known linear congruential generator — also breaks the scheme `[Gal12 Ex 20.4.1]`.
+>
+> `[HAC Note 8.23]`
 
-> [!attack] The whole group $\mathbb F_p^*$ leaks a bit of the message `[Gal12 Ex 20.4.7]`
+> [!attack] The whole group $\mathbb F_p^*$ leaks a bit of the message
 > If $g$ has odd prime order $q$ in $\mathbb F_p^*$, then $g$, $y$ and $y^r$ are squares, so the [[knowledge/complexity/problem/number/Quadratic Residue\|Legendre symbol]] of $c_2 = m y^r$ is that of $m$: if messages range over all of $\mathbb F_p^*$, one bit of $m$ is public, and IND-CPA fails. This is why $\mathcal M = \langle g \rangle$. With `[HAC]`'s generator $\alpha$ of all of $\mathbb Z_p^*$ the leak remains: the symbols of $\alpha^a$ and $\alpha^r$ are $(-1)^a$ and $(-1)^r$, which give $(-1)^{ar}$ and hence the symbol of $m$.
+>
+> `[Gal12 Ex 20.4.7]`
 
-> [!attack] Public-key substitution — a man in the middle `[carried]`
+> [!attack] Public-key substitution — a man in the middle
 > Eve replaces Alice's public element $y$ by her own $y_E = g^e$, decrypts Bob's ciphertext with $e$, and re-encrypts $m$ under $y$ for Alice, who notices nothing. Encryption needs an authentic public key — [[knowledge/cryptography/cryptanalysis/Man-in-the-Middle Attack\|Man-in-the-Middle Attack]].
+>
+> `[carried]`
 
 ## Variant
 
 ### Hashed ElGamal
 
-> [!scheme] Semi-textbook ElGamal `[Gal12 Fig 20.2]`
+> [!scheme] Semi-textbook ElGamal
 > For a [[knowledge/cryptography/special function/hash function/Hash Function\|Hash Function]] $H : \mathbb G \to \{0, 1\}^l$, with $\mathcal M = \{0, 1\}^l$ and the keys of $\mathsf{ElGamal}$:
 > - $c \leftarrow \mathsf{Enc}(\mathrm{pk}, m; r)$: (Randomized) Encryption algorithm.
 >     - **Input**: a public key $\mathrm{pk} = (\mathrm{aux}, y)$, a message $m \in \{0, 1\}^l$ and randomness $r \in \mathcal R$.
@@ -133,9 +155,52 @@ Instantiates:: [[knowledge/cryptography/primitive/public-key encryption/Public-K
 >     - **Output**: a message $m \in \{0, 1\}^l$.
 >     - **Steps**:
 >         1. Returns $m = c_2 \oplus H(c_1^a)$.
+>
+> `[Gal12 Fig 20.2]`
 
-> [!security] IND-CPA under CDH, in the random oracle model `[Gal12 Thm 20.4.11]`
-> With $H$ modeled as a [[knowledge/cryptography/assumptions/idealized models/Random Oracle Model\|random oracle]], semi-textbook ElGamal is IND-CPA secure if CDH is hard. The version of `[BS]` with a symmetric cipher keyed by $H(g^r, y^r)$ is in [[knowledge/cryptography/primitive/public-key encryption/Public-Key Encryption Scheme (Old)#ElGamal Encryption\|Public-Key Encryption Scheme (Old)#ElGamal Encryption]].
+> [!security] IND-CPA under CDH, in the random oracle model
+> With $H$ modeled as a [[knowledge/cryptography/assumptions/idealized models/Random Oracle Model\|random oracle]], semi-textbook ElGamal is IND-CPA secure if CDH is hard. The version of `[BS]` with a symmetric cipher keyed by $H(g^r, y^r)$ is [[knowledge/cryptography/primitive/public-key encryption/scheme/ElGamal Encryption#ElGamal with a symmetric cipher\|below]].
+>
+> `[Gal12 Thm 20.4.11]`
+
+### ElGamal with a symmetric cipher
+
+> [!scheme] $\mathcal E_{\mathrm{EG}}$
+> Hashed ElGamal as `[BS]` presents it, with a symmetric cipher $\mathcal E_s = (E_s, D_s)$ over $(\mathcal K, \mathcal M, \mathcal C)$ and a [[knowledge/cryptography/special function/hash function/Hash Function\|Hash Function]] $H : \mathbb G^2 \to \mathcal K$. Keys: $\alpha \xleftarrow{R} \mathbb Z_q$, $u \leftarrow g^\alpha$, $\mathrm{pk} = u$, $\mathrm{sk} = \alpha$.
+> - $(v, c) \leftarrow \mathsf{Enc}(\mathrm{pk}, m)$: (Randomized) Encryption algorithm.
+>     - **Input**: a public key $u$ and a message $m \in \mathcal M$.
+>     - **Output**: a ciphertext $(v, c) \in \mathbb G \times \mathcal C$.
+>     - **Steps**:
+>         1. Samples $\beta \xleftarrow{R} \mathbb Z_q$.
+>         2. Computes $v \leftarrow g^\beta$.
+>         3. Computes $w \leftarrow u^\beta$.
+>         4. Computes $k \leftarrow H(v, w)$.
+>         5. Computes $c \leftarrow E_s(k, m)$.
+>         6. Returns $(v, c)$.
+> - $m \leftarrow \mathsf{Dec}(\mathrm{sk}, (v, c))$: (Deterministic) Decryption algorithm.
+>     - **Input**: a secret key $\alpha$ and a ciphertext $(v, c)$.
+>     - **Output**: a message $m \in \mathcal M$.
+>     - **Steps**:
+>         1. Computes $w \leftarrow v^\alpha$.
+>         2. Computes $k \leftarrow H(v, w)$.
+>         3. Returns $m \leftarrow D_s(k, c)$.
+>
+> The letters are `[BS]`'s: $u = g^\alpha$ is this note's $y = g^a$, and $\beta$ is its $r$. Unlike semi-textbook ElGamal, $H$ also hashes $v = g^\beta$, and its output keys a cipher instead of masking $m$ directly.
+>
+> `[BS, not re-checked]`
+
+> [!security] IND-CPA under CDH, in the random oracle model
+> **Scope**
+> - $H$ a [[knowledge/cryptography/assumptions/idealized models/Random Oracle Model\|random oracle]]; CDH hard in $\mathbb G$; $\mathcal E_s$ semantically secure.
+> - $\mathcal A$ a semantic-security adversary against $\mathcal E_{\mathrm{EG}}$ making at most $Q$ random-oracle queries.
+>
+> ---
+> **Property**
+> There are a [[knowledge/cryptography/assumptions/Computational Diffie-Hellman Assumption\|CDH]] adversary $\mathcal B_{\mathrm{cdh}}$ and an adversary $\mathcal B_s$ against $\mathcal E_s$, [[knowledge/cryptography/foundations/Elementary Wrapper\|elementary wrappers]] around $\mathcal A$, with
+> $$\text{SS}^{\mathrm{ro}}\text{adv}[\mathcal A, \mathcal E_{\mathrm{EG}}] \leq 2Q \cdot \text{CDHadv}[\mathcal B_{\mathrm{cdh}}, \mathbb G] + \text{SSadv}[\mathcal B_s, \mathcal E_s].$$
+> Semantic security is [[knowledge/cryptography/primitive/public-key encryption/property/Indistinguishability under Chosen-Plaintext Attack\|IND-CPA]].
+>
+> `[BS, not re-checked]`
 
 ### Elliptic-curve ElGamal
 
@@ -156,13 +221,15 @@ Instantiates:: [[knowledge/cryptography/primitive/public-key encryption/Public-K
 >
 > `[Gal12 §20.3]` covers it, as $E$ is an algebraic group.
 
-> [!remark] Practical difficulties `[carried]`
+> [!remark] Practical difficulties
 > - There is no obvious way to attach plaintext messages to points of $E(\mathbb F_p)$.
 > - The message expansion is 4-to-1.
+>
+> `[carried]`
 
 ### Menezes–Vanstone variant
 
-> [!scheme] Menezes–Vanstone `[carried]`
+> [!scheme] Menezes–Vanstone
 > Keys as in the elliptic-curve version; messages are pairs $(m_1, m_2) \in \mathbb F_p^2$, not points.
 > - $c \leftarrow \mathsf{Enc}(\mathrm{pk}, (m_1, m_2); r)$: (Randomized) Encryption algorithm.
 >     - **Input**: a public key $Y$, a message $(m_1, m_2) \in \mathbb F_p^2$ and randomness $r$.
@@ -177,6 +244,8 @@ Instantiates:: [[knowledge/cryptography/primitive/public-key encryption/Public-K
 >     - **Steps**:
 >         1. Computes $(x_S, y_S) = aR$.
 >         2. Returns $(x_S^{-1} c_1 \bmod p,\ y_S^{-1} c_2 \bmod p)$.
+>
+> `[carried]`
 
 ## Related
 

@@ -108,7 +108,7 @@ Reference:
 > [!example] Countable and uncountable sets of numbers
 > - $\mathbb Z$ and $\mathbb Q$ are countably infinite `[Mun00 §7 Ex 1]`.
 > - The real algebraic numbers are countable: there are countably many polynomials with rational coefficients, each with finitely many roots `[Mun00 §7 Ex 4a]`.
-> - $\mathbb R$ is uncountable, since $|\mathbb R| = |\mathcal P(\mathbb Z_{>0})|$ ([[knowledge/math/set theory/cardinality/Cardinality#The continuum\|Cardinality#The continuum]]); so the transcendental numbers are uncountable `[Mun00 §7 Ex 4b]`.
+> - $\mathbb R$ is uncountable, since $|\mathbb R| = |\mathcal P(\mathbb Z_{>0})|$ ([[knowledge/math/set theory/cardinality/Cardinality#The continuum\|Cardinality#The continuum]]); so the [[knowledge/math/algebra/structures/field/Algebraic Element\|transcendental]] numbers are uncountable `[Mun00 §7 Ex 4b]`.
 > - The set of countable subsets of $\{0, 1\}^\omega$ has the same cardinality as $\{0, 1\}^\omega$ `[Mun00 §7 Ex 8]`.
 
 ## Related

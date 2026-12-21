@@ -29,14 +29,16 @@ Reference:
 
 ## Security
 
-> [!security] Transfer of SK-security `[CK01 Thm 1]`
+> [!security] Transfer of SK-security
 > If $\pi$ is SK-secure in the AM, with or without perfect forward secrecy, and $\lambda$ is an authenticator, then $C_\lambda(\pi)$ is SK-secure in the UM, with or without perfect forward secrecy, respectively.
+>
+> `[CK01 Thm 1]`
 
 ## Example
 
 ### SIG-DH
 
-> [!example] Signature-authenticated Diffie–Hellman `[CK01 §4.1–4.2]`
+> [!example] Signature-authenticated Diffie–Hellman
 > **2DH** is the [[knowledge/cryptography/primitive/key establishment/key exchange/scheme/Diffie-Hellman Key Exchange\|Diffie–Hellman exchange]] with identities and a session id: $P_i$ sends $(P_i, s, \alpha = g^x)$, $P_j$ answers $(P_j, s, \beta = g^y)$, each outputs $g^{xy}$ and erases its exponent. Under DDH it is SK-secure in the AM `[CK01 Thm 2]`. Applying the signature-based authenticator, with the exponentials $\alpha$ and $\beta$ as its challenges, gives **SIG-DH**:
 >
 > | | $P_i$ | | $P_j$ |
@@ -47,6 +49,8 @@ Reference:
 > | 4 | | | verifies the signature<br>outputs $\gamma$ |
 >
 > SIG-DH is SK-secure in the UM, by Theorems 1 and 2 `[CK01 §4.2]`. Each signature names the **destination** party, which is essential to the security of the authenticator `[CK01 §4.2]`.
+>
+> `[CK01 §4.1–4.2]`
 
 > [!remark] SIGMA is not this compiler
 > SIG-DH signs the peer's identity, as the ISO protocol does; [[knowledge/cryptography/primitive/key establishment/key exchange/scheme/Sign-and-MAC Key Exchange\|SIGMA]] instead MACs the sender's own identity under a key derived from $g^{xy}$, so that a party can authenticate before knowing or naming its peer. SIGMA is proved directly `[CK02 Thm 3]`, not as an instance of Theorem 1: its MAC is keyed with a key the exchange itself produces.

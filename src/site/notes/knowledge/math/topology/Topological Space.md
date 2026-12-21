@@ -77,7 +77,7 @@ Reference:
 - [[knowledge/math/property/topology/T1 Axiom\|T1 Axiom]], [[knowledge/math/property/topology/Hausdorff Axiom\|Hausdorff Axiom]] — the first separation axioms
 
 ### Instantiations
-- [[knowledge/math/geometry/algebraic geometry/Zariski Topology\|Zariski Topology]] — from algebraic geometry
+- [[knowledge/math/algebraic geometry/Zariski Topology\|Zariski Topology]] — from algebraic geometry
 - [[knowledge/math/topology/example/Topologies on the Real Line\|Topologies on the Real Line]] — standard, lower limit, $K$-topology
 
 ### Constructions

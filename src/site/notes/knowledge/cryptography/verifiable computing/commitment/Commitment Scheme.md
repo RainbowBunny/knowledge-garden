@@ -51,10 +51,12 @@ Reference:
 >
 > This is the only form `[BBB+18 Def 1]` and `[DN08 §2.3]` define; [[knowledge/cryptography/verifiable computing/commitment/scheme/Pedersen Commitment\|Pedersen Commitment]], [[knowledge/cryptography/verifiable computing/commitment/scheme/Ajtai Commitment\|Ajtai Commitment]] and [[knowledge/cryptography/verifiable computing/commitment/scheme/BDLOP Commitment\|BDLOP Commitment]] have it. `[BBB+18 Def 1]` `[DN08 §2.3]`
 
-> [!remark] The three phases `[DN08 §2.3]`
+> [!remark] The three phases
 > - **Set-up** — one party runs $\mathsf{Setup}$ and sends $\mathrm{pp}$ to the other, who checks it and accepts or rejects.
 > - **Commit** — the sender runs $\mathsf{Commit}$ on $\mathbf m$, sends $\mathrm{cm}$ and keeps $\mathrm{st}$.
 > - **Open** — the sender reveals $(\mathbf m, \mathrm{st})$, and the receiver runs $\mathsf{Open}$.
+>
+> `[DN08 §2.3]`
 
 > [!remark] Notation in the literature
 > This note follows the three-algorithm form; both sources below are randomness-based, have two algorithms, and leave $\mathsf{Open}$ as "recompute $\mathsf{Com}_\mathrm{pp}(\mathbf m; r)$ and compare". The message is written $\mathbf m$, the commitment $\mathrm{cm}$, the decommitment state $\mathrm{st}$ (as the verification state $\mathrm{st}$ of [[knowledge/cryptography/verifiable computing/proof system/non-interactive/Non-Interactive Proof Systems\|Non-Interactive Proof Systems]]: what a party keeps for a later step), the randomness $r$.

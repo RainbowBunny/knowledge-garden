@@ -37,8 +37,10 @@ Reference:
 > | maximum principle ⇔ [[knowledge/math/set theory/choice/Well-Ordering Theorem\|Well-Ordering Theorem]] | `[Mun00 Supp Ex 6]` |
 > | AC ⇒ maximum principle | `[Ros88]`, through Bourbaki's fixed point theorem |
 
-> [!proof] Tukey ⇒ maximum principle `[Mun00 §11 Ex 7]`
+> [!proof] Proof — Tukey ⇒ maximum principle
 > Let $\mathcal A$ be the collection of chains of $(A, \prec)$. A subset is a chain iff each of its two-element subsets is, hence iff each of its finite subsets is: $\mathcal A$ is of finite type, and it contains $\emptyset$. A maximal member of $\mathcal A$, given by [[knowledge/math/set theory/choice/Zorn's Lemma#Tukey's lemma\|Tukey's lemma]], is a maximal chain.
+>
+> `[Mun00 §11 Ex 7]`
 
 > [!remark] Toward the well-ordering theorem
 > `[Mun00 Supp Ex 5]` orders the pairs $(B, <)$ with $B \subseteq X$ and $<$ a well-ordering of $B$ by "is a section of", and shows that the union of a chain of such pairs is again well-ordered. A maximal chain then yields a well-ordered subset that cannot be extended, which must be all of $X$: the maximum principle implies the well-ordering theorem.

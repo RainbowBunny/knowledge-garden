@@ -27,7 +27,7 @@ Reference:
 
 ## Security
 
-> [!security] Collision resistant in the ideal cipher model `[BS §8.5.3]`
+> [!security] Collision resistant in the ideal cipher model
 > **Scope**
 > - $\mathcal E$: a block cipher over $(\mathcal K, \mathcal X)$, $|\mathcal X|$ large, modeled as an [[knowledge/cryptography/assumptions/idealized models/Ideal Cipher Model\|ideal cipher]].
 > - $\mathcal A$: a [[knowledge/cryptography/special function/hash function/Hash Function#Collision Resistance\|collision finder]] against $h_\mathrm{DM}$ that makes at most $q$ ideal-cipher queries.
@@ -35,12 +35,14 @@ Reference:
 > ---
 > **Property**
 > $$\mathsf{Adv}^{\mathsf{cr\text{-}ic}}_{h_\mathrm{DM}}(\mathcal A) \leq \frac{(q + 1)(q + 2)}{|\mathcal X|}.$$
+>
+> `[BS §8.5.3]`
 
 ## Variant
 
 ### Where the key and the feed-forward go
 
-> [!remark] Variants `[BS §8.5.2]`
+> [!remark] Variants
 > | name | $h(x, y)$ | collision resistant |
 > | --- | --- | --- |
 > | Davies–Meyer | $\mathsf{Enc}(y, x) \oplus x$ | yes |
@@ -51,6 +53,8 @@ Reference:
 > | — | $\mathsf{Enc}(x, x \oplus y) \oplus x$ | no |
 >
 > "Yes" is in the ideal cipher model, as for Davies–Meyer above.
+>
+> `[BS §8.5.2]`
 
 > [!attack] Why the last two fail
 > Both can be inverted on any target $t$, which gives a collision with any $(x, y)$ such that $h(x, y) = t$:

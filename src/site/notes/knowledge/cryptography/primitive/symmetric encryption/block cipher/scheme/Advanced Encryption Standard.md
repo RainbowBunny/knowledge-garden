@@ -102,13 +102,15 @@ Instantiates:: [[knowledge/cryptography/primitive/symmetric encryption/block cip
 
 ### The S-box
 
-> [!property] No fixed points, no opposite fixed points `[BS §4.2.4]`
+> [!property] No fixed points, no opposite fixed points
 > $$S(b) \neq b \quad \text{and} \quad S(b) \neq \bar b \qquad \text{for all } b \in \{0, 1\}^8,$$
 > where $\bar b$ is the bitwise complement. Checked by computation over all $256$ bytes.
+>
+> `[BS §4.2.4]`
 
 ### Test vector
 
-> [!example] AES-128 `[FIPS197 App B]`
+> [!example] AES-128
 > | | |
 > | --- | --- |
 > | key | `2b7e1516 28aed2a6 abf71588 09cf4f3c` |
@@ -116,6 +118,8 @@ Instantiates:: [[knowledge/cryptography/primitive/symmetric encryption/block cip
 > | ciphertext | `3925841d 02dc09fb dc118597 196a0b32` |
 >
 > An implementation written from the algorithms above reproduces it, and agrees with the PyCryptodome library on random inputs for all three key lengths.
+>
+> `[FIPS197 App B]`
 
 ## Related
 

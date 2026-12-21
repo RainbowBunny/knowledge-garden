@@ -39,7 +39,7 @@ Reference:
 
 ## Security
 
-> [!security] What the salt needs `[HK06 Introduction, §1.1]`
+> [!security] What the salt needs
 > **Scope**
 > - $\mathcal S_L$: a secure one-time signature — [[knowledge/cryptography/primitive/digital signatures/Lamport Signature#Security\|Lamport Signature#Security]].
 > - $H_\mathrm{etcr}$: [[knowledge/cryptography/special function/hash function/Hash Function#Enhanced Target Collision Resistance\|enhanced target collision resistant]].
@@ -47,9 +47,13 @@ Reference:
 > ---
 > **Property**
 > Since only $H_\mathrm{etcr}(r, M)$ is signed and $r$ travels in the clear, a forger may choose a new salt $r'$ along with a new message; enhanced TCR is the property strong enough for a signature on $H_r(M)$ alone to be secure `[HK06]`. `⚠️ CLAUDE – verify:` no bound is stated here, since the previous version of this note gave none.
+>
+> `[HK06 Introduction, §1.1]`
 
-> [!remark] Why it shrinks the signature `[BS §14.1.1]`
+> [!remark] Why it shrinks the signature
 > Lamport signs $v$ bits with $v$ preimages, and $v$ is the digest length: a salted hash, which needs only eTCR, allows a shorter digest than a collision-resistant hash would — the point of signing $H_\mathrm{etcr}(r, M)$ instead of $H(M)$. `⚠️ CLAUDE – verify:` this reason is mine, read off the section title.
+>
+> `[BS §14.1.1]`
 
 ## Related
 

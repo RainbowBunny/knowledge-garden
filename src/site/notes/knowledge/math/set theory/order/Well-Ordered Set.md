@@ -102,7 +102,7 @@ Reference:
 >
 > `[Jec03 Thm 2.8]`, `[Nor12 Lemma 6(b)]`. `[Mun00 Supp Ex 4a]` builds it from the [[knowledge/math/set theory/order/Principle of Recursive Definition#General form\|general recursion theorem]].
 
-> [!proof] Why
+> [!proof] Proof
 > Let $f$ be the set of pairs $(x, y) \in W_1 \times W_2$ such that the section of $W_1$ by $x$ is isomorphic to the section of $W_2$ by $y$. By rigidity, $f$ is an injective function; it is order-preserving; its domain is $W_1$ or a section of $W_1$, and its range is $W_2$ or a section of $W_2$. If both were proper sections, by $x$ and by $y$, then $(x, y) \in f$, which is impossible. At most one case holds, again by rigidity. `[Jec03 Thm 2.8]`
 
 ### Ordinals

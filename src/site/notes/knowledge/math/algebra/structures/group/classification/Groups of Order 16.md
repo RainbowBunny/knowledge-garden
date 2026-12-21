@@ -15,10 +15,6 @@ Reference:
 > - $G$: a [[knowledge/math/algebra/structures/group/Group\|Group]] of order 16.
 >
 > ---
-> ### Condition
-> - None.
->
-> ---
 > ### Property
 > $G$ is isomorphic to exactly one of:
 > - abelian: $C_{16}$, $C_8 \times C_2$, $C_4 \times C_4$, $C_4 \times C_2 \times C_2$, $C_2^4$;
@@ -67,19 +63,21 @@ Reference:
 >
 > This is the method of `[Wil05]` as described in `[AGW16]`. `⚠️ CLAUDE – verify:` the tables are mine; I checked each row against the invariants below, but not against `[Wil05]`.
 
-> [!proof] How the rows are identified
+> [!proof] Proof — how the rows are identified
 > - Read off the presentation: $\langle x, a \mid x^8, a^2 = v, axa^{-1} = \tau(x) \rangle$ for $N = C_8$. For instance $(x^7, x^4)$ is the presentation of $Q_{16}$, and $(x, x)$ makes $a$ of order 16.
 > - For $(\psi_5, e)$: $\langle y, a \rangle \cong C_2^2$ is normal, and $\langle x \rangle \cong C_4$ is a complement acting by $a \mapsto ya$.
 > - For $(\psi_6, e)$: the center is $\langle xy \rangle \cong C_4$, cyclic, and every element has order at most 4. Among the nonabelian groups of order 16 with cyclic center of order 4, only $C_8 \rtimes_5 C_2$ has elements of order 8, so this is $Q_8 \rtimes C_2$.
 > - For $(\psi_5, x^2)$: the center is $\{e, x^2, y, x^2 y\} \cong C_2^2$, there are 3 elements of order 2, and the nontrivial central squares are $x^2$ and $y = (xa)^2$; two central squares separate $C_4 \rtimes C_4$ from $Q_8 \times C_2$ `[Con16 §2]`.
 
-> [!remark] Telling the fourteen apart `[Con16 §2]`
+> [!remark] Telling the fourteen apart
 > 1. The number of elements of each order 1, 2, 4, 8, 16 separates most of them.
 > 2. Abelian or not separates $C_8 \times C_2$ from $C_8 \rtimes_5 C_2$, which have the same counts and the same subgroup lattice.
 > 3. Whether the center is cyclic separates $Q_8 \rtimes C_2$ from $C_2^2 \rtimes C_4$.
 > 4. The number of nontrivial central elements that are squares separates $Q_8 \times C_2$ from $C_4 \rtimes C_4$, whose centers are both $C_2^2$.
 >
 > A nonabelian group of order 16 has a center of order 2 or 4.
+>
+> `[Con16 §2]`
 
 ## Example
 

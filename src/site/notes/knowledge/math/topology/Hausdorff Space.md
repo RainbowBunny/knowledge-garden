@@ -53,7 +53,7 @@ Reference:
 >
 > `[Mun00 Thm 17.11]`; `[Hat p. 31]` for products and subspaces. Arbitrary products of Hausdorff spaces are Hausdorff in both the box and the product topology `[Mun00 Thm 19.4]` ([[knowledge/math/topology/Product Topology#Box versus product\|Product Topology#Box versus product]]).
 
-> [!proof] Why
+> [!proof] Proof
 > - **Orders.** For $x < y$: if some $z$ lies strictly between, the rays $(-\infty, z)$ and $(z, +\infty)$ separate them; otherwise $(-\infty, y)$ and $(x, +\infty)$ do.
 > - **Products.** For $(x_1, y_1) \neq (x_2, y_2)$, say $x_1 \neq x_2$: if $U_1$, $U_2$ separate $x_1$ and $x_2$, then $U_1 \times Y$ and $U_2 \times Y$ separate the pairs.
 > - **Subspaces.** If $U_1$, $U_2$ separate two points of $Z$ in $X$, then $U_1 \cap Z$ and $U_2 \cap Z$ separate them in $Z$.

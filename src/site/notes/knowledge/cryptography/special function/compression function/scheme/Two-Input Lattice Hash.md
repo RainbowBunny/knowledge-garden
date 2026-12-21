@@ -59,10 +59,12 @@ Instantiates:: [[knowledge/cryptography/special function/compression function/Co
 
 ## Security
 
-> [!security] Collision resistance under Module-SIS `[TNLPS26 Lemma 1]`
+> [!security] Collision resistance under Module-SIS
 > Under $\mathsf{MSIS}^{(\infty)}_{n, m, \beta, q_H}$ — the module, $\ell_\infty$ form of [[knowledge/cryptography/assumptions/lattice-based/SIS/Short Integer Solution\|Short Integer Solution]] — the family $\{f_\mathbf H\}$ is [[knowledge/cryptography/special function/hash function/Hash Function#Collision Resistance\|collision resistant]], for a uniform key $\mathbf H$.
+>
+> `[TNLPS26 Lemma 1]`
 
-> [!proof] Why
+> [!proof] Proof
 > $\mathsf{dec}_B$ is injective, since $\mathbf G_B\, \mathsf{dec}_B(\mathbf v) = \mathbf v$. Two different inputs with the same output therefore give
 > $$\mathbf H_0 (\mathbf u_0 - \mathbf u_0') + \mathbf H_1 (\mathbf u_1 - \mathbf u_1') = \mathbf 0 \bmod q_H,$$
 > a nonzero short vector in the kernel of $\mathbf H$: a Module-SIS solution.
@@ -76,9 +78,11 @@ Instantiates:: [[knowledge/cryptography/special function/compression function/Co
 > - $\mathbf A = [\mathbf A_0 \mid \mathbf A_1] \in \mathbb Z_q^{n \times m}$.
 > - $\mathsf{bin}$: binary decomposition, with the powers-of-2 matrix $\mathbf G$.
 
-> [!scheme] Binary SIS hash `[LNWX18 Def 5]`
+> [!scheme] Binary SIS hash
 > $$h_\mathbf A(\mathbf u_0, \mathbf u_1) = \mathsf{bin}(\mathbf A_0 \mathbf u_0 + \mathbf A_1 \mathbf u_1 \bmod q) \in \{0, 1\}^{nk},$$
 > for $\mathbf u_0, \mathbf u_1 \in \{0, 1\}^{nk}$. It satisfies $h_\mathbf A(\mathbf u_0, \mathbf u_1) = \mathbf u$ iff $\mathbf A_0 \mathbf u_0 + \mathbf A_1 \mathbf u_1 = \mathbf G \mathbf u \bmod q$, and the Merkle-tree accumulator built from it is secure under $\mathrm{SIS}^\infty_{n, m, q, 1}$ `[LNWX18 Lemma 1]`. The base-$B$ form above, over a module, trades hash size against the assumption `[TNLPS26 abstract]`.
+>
+> `[LNWX18 Def 5]`
 
 ## Related
 

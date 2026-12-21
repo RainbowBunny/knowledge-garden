@@ -83,11 +83,15 @@ Reference:
 
 ## Security
 
-> [!security] IND-CPA from $r$-IND-CPA `[ABPSY17 Thm 15]`
+> [!security] IND-CPA from $r$-IND-CPA
 > If $\mathcal{FE}$ is $r$-IND-CPA secure ([[knowledge/cryptography/primitive/functional encryption/Inner-Product Functional Encryption#Random-key bounded collusion\|random-key bounded collusion]], at most $r$ key queries), then the scheme is [[knowledge/cryptography/primitive/public-key encryption/Trace-and-Revoke Scheme#IND-CPA\|IND-CPA secure]].
+>
+> `[ABPSY17 Thm 15]`
 
-> [!security] Public traceability from $(t + r)$-IND-CPA `[ABPSY17 Thm 16]`
+> [!security] Public traceability from $(t + r)$-IND-CPA
 > If $\mathcal{FE}$ is $(t + r)$-IND-CPA secure ([[knowledge/cryptography/primitive/functional encryption/Inner-Product Functional Encryption#Random-key bounded collusion\|random-key bounded collusion]], at most $t + r$ key queries), then the scheme is [[knowledge/cryptography/primitive/public-key encryption/Trace-and-Revoke Scheme#Public Traceability\|publicly traceable]].
+>
+> `[ABPSY17 Thm 16]`
 
 > [!lemma] Lemma 14 — a random message pair separates a useful decoder
 > Let $R$ be arbitrary and assume $D$ is useful for $R$ (Equation (1) of [[knowledge/cryptography/primitive/public-key encryption/Trace-and-Revoke Scheme#Public Traceability\|Trace-and-Revoke Scheme#Public Traceability]]). Then with probability at least $1/(4\lambda^c)$ over $m, m' \xleftarrow{\$} \mathcal M$,
@@ -99,7 +103,7 @@ Reference:
 
 ### Proof of Theorem 16
 
-> [!proof] Reduction $\mathcal B$ `[ABPSY17, proof of Thm 16]`
+> [!proof] Proof — reduction $\mathcal B$
 > $\mathcal B$ plays the [[knowledge/cryptography/primitive/functional encryption/Inner-Product Functional Encryption#Random-key bounded collusion\|$(t + r)$-IND-CPA game]] against $\mathcal{FE}$ and simulates the [[knowledge/cryptography/primitive/public-key encryption/Trace-and-Revoke Scheme#Public Traceability\|$\mathsf{AD}\text{-}\mathsf{TT}$ game]] for $\mathcal A$; all three are stateful interactive machines.
 >
 > | | FE challenger $\mathcal C_\mathsf{FE}$ | | reduction $\mathcal B$ | | adversary $\mathcal A$ |
@@ -121,8 +125,10 @@ Reference:
 > | | **Game 0**: $\mathrm{ct}^* \leftarrow \mathsf{FE.Enc}(\mathrm{pk}, \mathbf y_0)$<br>**Game 1**: $\mathrm{ct}^* \leftarrow \mathsf{FE.Enc}(\mathrm{pk}, \mathbf y_1)$ | $\xrightarrow{\ \mathrm{ct}^*\ }$ | | | |
 > | 9 | | | $\beta \leftarrow \mathcal O_D\big((\mathrm{ct}^*, R), m\big)$ — one more query to $D$ | | |
 > | 10 | | $\xleftarrow{\ b'\ }$ | $b' = \beta$ if $\hat p_i > \hat p_{i-1}$<br>$b' = 1 - \beta$ otherwise | | |
+>
+> `[ABPSY17, proof of Thm 16]`
 
-> [!remark] Admissibility of the challenge (row 8) `[ABPSY17, proof of Thm 16]`
+> [!remark] Admissibility of the challenge (row 8)
 > Every key $\mathcal B$ queried belongs to $R \cup T$, and $T \subseteq S$. In row 8, $\mathrm{id}_{i-1} \notin T$.
 >
 > | key queried by $\mathcal B$ | $\langle \mathbf x_\mathrm{id}, \mathbf y_0 \rangle$ | $\langle \mathbf x_\mathrm{id}, \mathbf y_1 \rangle$ | equal? |
@@ -133,8 +139,10 @@ Reference:
 > | $\mathrm{id}_{i-1}$ — never queried | $m \langle \mathbf x_\mathrm{id}, \mathbf v_R \rangle$ | $m' \langle \mathbf x_\mathrm{id}, \mathbf v_R \rangle$ | ✗, allowed |
 >
 > A traitor outside $S$ would have an unconstrained $\langle \mathbf x_\mathrm{id}, \mathbf v_{S_i} \rangle$ and could make the challenge inadmissible: the proof uses $T \subseteq S$.
+>
+> `[ABPSY17, proof of Thm 16]`
 
-> [!proof] Advantage of $\mathcal B$
+> [!proof] Proof — advantage of $\mathcal B$
 > Let $E$ be the event that $\mathcal B$ reaches row 8: $\mathsf{Trace}$ accuses $\mathrm{id}_{i-1} \notin T$. It is decided before the challenge, so it is the same in both games. On $E$, $(\mathrm{ct}^*, R)$ is distributed exactly as probe $i - 1$ (Game 0) or probe $i$ (Game 1), and $D$ answers independently of earlier queries `[ABPSY17 fn 4]`, so
 > $$\Pr[\beta = 1 \mid \text{Game } b, E] = p_{i-1+b}.$$
 > Off $E$, $b'$ is a uniform bit in both games. Hence, when the estimates order $p_{i-1}$ and $p_i$ correctly,

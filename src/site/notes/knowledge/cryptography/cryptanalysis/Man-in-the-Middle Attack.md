@@ -60,7 +60,7 @@ Reference:
 > [!definition] Identity Misbinding Attack
 > The two honest parties end with the **same** session key, which stays secret, but each binds it to a different peer: one believes it talks to the other, the other believes it talks to the adversary. It breaks the *consistency* requirement of [[knowledge/cryptography/primitive/key establishment/key exchange/Authenticated Key Exchange\|Authenticated Key Exchange]], not secrecy. `[Kra03 §2.1, §3.1]`
 
-> [!example] Misbinding on signed Diffie–Hellman (BADH) `[Kra03 §3.1]`
+> [!example] Misbinding on signed Diffie–Hellman (BADH)
 > In BADH each party signs the two exponentials. Eve lets the first two messages pass and replaces the third with her own identity and signature:
 >
 > | | Alice | | Eve | | Bob |
@@ -70,9 +70,13 @@ Reference:
 > | 3 | sends $A, \mathsf{sig}_A(g^y, g^x)$ | $\xrightarrow{\ A,\, \mathsf{sig}_A(g^y, g^x)\ }$ | drops it<br>signs with her own key | $\xrightarrow{\ E,\, \mathsf{sig}_E(g^y, g^x)\ }$ | |
 >
 > Alice holds a key she believes she shares with Bob; Bob holds the same key and believes he shares it with Eve. Eve does not learn the key, but Bob will attribute to Eve whatever Alice sends.
+>
+> `[Kra03 §3.1]`
 
-> [!remark] Station-to-station is not immune `[Kra03 §3.2]`
+> [!remark] Station-to-station is not immune
 > STS encrypts the signatures under the session key. The misbinding attack still works when a party can register a public key without proving possession of the private key: Eve registers Alice's public key as her own and puts her identity in the third message. Encryption does not prove possession of the key.
+>
+> `[Kra03 §3.2]`
 
 ## Related
 

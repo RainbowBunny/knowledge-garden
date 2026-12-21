@@ -1,5 +1,5 @@
 ---
-{"dg-publish":true,"permalink":"/knowledge/complexity/problem/logic/satisfiability/","dg-note-properties":{"aliases":["SAT","CNF","Conjunctive Normal Form","Boolean Formula","Literal","Clause"]}}
+{"dg-publish":true,"permalink":"/knowledge/complexity/problem/logic/satisfiability/","dg-note-properties":{"aliases":["SAT","CNF","Conjunctive Normal Form","Literal","Clause"]}}
 ---
 
 Reference:
@@ -8,13 +8,12 @@ Reference:
 
 ## Definition
 
-> [!definition] Boolean Formula
-> A **Boolean formula** over the variables $u_1, \dots, u_n$ is built from the variables with the operators $\land$, $\lor$, $\neg$. An assignment $z \in \{0, 1\}^n$ **satisfies** $\varphi$ if $\varphi(z) = 1$, and $\varphi$ is **satisfiable** if some assignment satisfies it. `[AB09 §2.3]`
+The instances are [[knowledge/math/foundation/Boolean Formula\|Boolean formulas]] in the following normal form.
 
 > [!definition] Literal, Clause, CNF
 > - A **literal** is a variable $u_i$ or its negation $\neg u_i$.
 > - A **clause** is an OR of literals.
-> - A formula is in **conjunctive normal form** (CNF) if it is an AND of clauses, and in **$k$CNF** if every clause has at most $k$ literals.
+> - A formula is in **conjunctive normal form** (CNF) if it is an AND of clauses, and in **$k$-CNF** if every clause has at most $k$ literals.
 >
 > `[AB09 §2.3]`, `[Sip §7.4]`. Example: $(u_1 \lor \neg u_2 \lor u_3) \land (\neg u_1 \lor u_2)$ is a 3CNF.
 

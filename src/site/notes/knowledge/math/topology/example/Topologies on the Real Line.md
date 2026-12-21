@@ -39,7 +39,10 @@ Reference:
 >
 > `[Mun00 Lemma 13.4]`, `[Møl Ex 2.11]`
 
-> [!proof] Why — by [[knowledge/math/topology/Basis for a Topology#Property\|local refinement]]
+> [!intuition] Why
+> By [[knowledge/math/topology/Basis for a Topology#Property\|local refinement]].
+
+> [!proof] Proof
 > - For $x \in (a, b)$, the basis element $[x, b)$ of $\mathbb R_\ell$ satisfies $x \in [x, b) \subseteq (a, b)$. No open interval containing $x$ lies inside $[x, d)$, so $[x, d)$ is open in $\mathbb R_\ell$ but not in the standard topology.
 > - Every standard basis element is also one of $\mathbb R_K$. The set $(-1, 1) \setminus K$ is open in $\mathbb R_K$, but every open interval around $0$ meets $K$, so it is not open in the standard topology.
 > - $(-1, 1) \setminus K$ is not open in $\mathbb R_\ell$ either, since every $[0, \varepsilon)$ meets $K$. And $[10, 11)$ is not open in $\mathbb R_K$, since every basis element of $\mathbb R_K$ containing $10$ contains points below $10$.

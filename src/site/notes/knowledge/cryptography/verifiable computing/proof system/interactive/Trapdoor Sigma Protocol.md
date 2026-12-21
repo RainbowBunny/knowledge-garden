@@ -115,15 +115,17 @@ Reference:
 
 ### Two transformations
 
-> [!remark] From a trapdoor Σ-protocol to a NIZK argument `[TNLPS26 §1, §3]`
+> [!remark] From a trapdoor Σ-protocol to a NIZK argument
 > - **Soundness boosting** — a protocol with inverse-polynomial soundness error is run in $\kappa = \Theta(\lambda / \log \lambda)$ parallel copies, with rejection sampling applied jointly to all copies; a rejected attempt restarts with fresh randomness, about $M$ attempts in expectation (the repetition constant of [[knowledge/cryptography/foundations/generic helper/Lattice Helper#Rejection Sampling\|rejection sampling]]).
 > - **NIZK compilation** — the compiler of `[TNLPS26]`'s reference [36] turns any trapdoor Σ-protocol into a multi-theorem NIZK argument in the CRS model (`[TNLPS26]` Appendix B). This replaces the [[knowledge/cryptography/verifiable computing/compiler/Fiat-Shamir Transform\|Fiat-Shamir Transform]], whose analysis needs the [[knowledge/cryptography/assumptions/idealized models/Random Oracle Model\|Random Oracle Model]]; see [[knowledge/cryptography/verifiable computing/proof system/non-interactive/Non-Interactive Proof Systems\|Non-Interactive Proof Systems]].
+>
+> `[TNLPS26 §1, §3]`
 
 ## Example
 
 ### Linear relations modulo several moduli
 
-> [!example] Multi-moduli trapdoor Σ-protocol `[TNLPS26 §3, Prop 1]`
+> [!example] Multi-moduli trapdoor Σ-protocol
 > - **The problem** — lattice zero-knowledge frameworks built on rejection sampling work over one modulus $q$, while real statements mix components with different moduli (hashes, commitments, encryption). Homogenizing $n_i$ equations modulo $q_i$ into one large modulus $Q$ costs $\sum_i n_i \log(Q / q_i)$ extra bits, and in a Merkle-path proof this recurs at every level `[TNLPS26 §1]`.
 > - **Statement** — public linear relations, one per modulus:
 >     $$\mathbf t_i = \mathbf M_i \mathbf m \bmod q_i, \qquad i = 0, \dots, l - 1,$$
@@ -133,11 +135,15 @@ Reference:
 >     $$\mathbf a_i + c\, \mathbf t_i = \mathbf M_i \mathbf z_m \bmod q_i$$
 >     for each $i$. The rejection-sampling step does not depend on $q_i$, so each relation stays at its native modulus.
 > - **Proposition 1** — this is a trapdoor Σ-protocol: CRS indistinguishability holds unconditionally (TrapGen outputs what GenL does, plus the trapdoor); completeness has the abort probability of rejection sampling; two accepting responses for distinct challenges give a witness of the relaxed language, and the commitment trapdoor $\mathbf S$ computes the bad challenge by extracting $\mathbf z_m$ and checking the remaining equations; the simulator samples the response from a Gaussian and computes the first message from the challenge.
+>
+> `[TNLPS26 §3, Prop 1]`
 
 ### Set membership
 
-> [!example] OR-composition along a Merkle path `[TNLPS26 §4.2, Prop 2]`
+> [!example] OR-composition along a Merkle path
 > To prove that a committed value is a leaf of a lattice Merkle tree ([[knowledge/cryptography/verifiable computing/commitment/Cryptographic Accumulator\|Cryptographic Accumulator]]), each level $i$ needs a disjunction — the node is the left or the right child — proved with the OR technique of [[knowledge/cryptography/verifiable computing/proof system/interactive/Sigma Protocols#OR composition\|Sigma Protocols#OR composition]]. The $\ell$ level-wise protocols share one challenge, a function $\mathsf{BadChallenge}_\mathsf{OR}$ handles the disjunction, and commitments to the intermediate nodes chain the levels. Proposition 2: the result is a trapdoor Σ-protocol for the set-membership language — see [[knowledge/cryptography/verifiable computing/relation/Set Membership Relation\|Set Membership Relation]].
+>
+> `[TNLPS26 §4.2, Prop 2]`
 
 ## Related
 

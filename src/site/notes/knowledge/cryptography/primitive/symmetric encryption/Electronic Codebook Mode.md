@@ -32,7 +32,7 @@ Reference:
 
 ## Security
 
-> [!security] Semantically secure on messages of distinct blocks `[BS §4.1.4]`
+> [!security] Semantically secure on messages of distinct blocks
 > **Scope**
 > - $\mathcal E$: a [[knowledge/cryptography/primitive/symmetric encryption/block cipher/Block Ciphers#Secure Block Cipher\|secure block cipher]].
 > - $\mathcal E'$: its $\ell$-wise ECB cipher, with the message space restricted to sequences of at most $\ell$ **distinct** data blocks.
@@ -42,6 +42,8 @@ Reference:
 > **Property**
 > There is a block cipher adversary $\mathcal B$, an elementary wrapper around $\mathcal A$, with
 > $$\mathsf{Adv}^{\mathsf{ind\text{-}eav}}_{\mathcal E'}(\mathcal A) = 2 \cdot \mathsf{Adv}^{\mathsf{prp}}_{\mathcal E}(\mathcal B).$$
+>
+> `[BS §4.1.4]`
 
 ## Cryptanalysis
 

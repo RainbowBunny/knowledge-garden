@@ -26,12 +26,14 @@ Reference:
 >
 > What it adds to [[knowledge/cryptography/primitive/key establishment/key exchange/Key Exchange\|Key Exchange]]: identities, many concurrent sessions, and security against an adversary who controls the network rather than only reading it.
 
-> [!remark] Requirements, informally `[Kra03 §2.1]`
+> [!remark] Requirements, informally
 > - **Authentication** — each party verifies the identity of the peer of its session.
 > - **Consistency** — if two honest parties share a key, each has the same view of who the peers are; "much trickier and many times overlooked" — see [[knowledge/cryptography/cryptanalysis/Man-in-the-Middle Attack#Identity misbinding\|Man-in-the-Middle Attack#Identity misbinding]].
 > - **Secrecy** — no third party learns anything about the session key: it is indistinguishable from a random key.
 > - **Perfect forward secrecy** — session keys produced and erased before a party is corrupted stay secure.
 > - **Identity protection** (§2.2) — optionally, the identities of the parties are not revealed to the attacker; see [[knowledge/cryptography/primitive/key establishment/key exchange/scheme/Sign-and-MAC Key Exchange#SIGMA-I\|Sign-and-MAC Key Exchange#SIGMA-I]].
+>
+> `[Kra03 §2.1]`
 
 ## Security
 

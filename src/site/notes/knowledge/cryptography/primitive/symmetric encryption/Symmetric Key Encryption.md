@@ -42,11 +42,15 @@ Reference:
 
 ### Perfect Security
 
-> [!definition] Perfect Security `[BS Def 2.1]`
+> [!definition] Perfect Security
 > Let $\mathcal E = (E, D)$ be a Shannon cipher defined over $(\mathcal K, \mathcal M, \mathcal C)$. Consider a probabilistic experiment in which the random variable $K$ is uniformly distributed over $\mathcal K$. If for all $m_0, m_1 \in \mathcal M$ and all $c \in \mathcal C$: $$P[E(K, m_0) = c] = P[E(K, m_1) = c],$$ then $\mathcal E$ is **perfectly secure**.
+>
+> `[BS Def 2.1]`
 
-> [!theorem] Shannon's Theorem `[BS Thm 2.5]`
+> [!theorem] Shannon's Theorem
 > Let $\mathcal E = (E, D)$ be a Shannon cipher defined over $(\mathcal K, \mathcal M, \mathcal C)$. If $\mathcal E$ is perfectly secure, then $|\mathcal K| \geq |\mathcal M|$.
+>
+> `[BS Thm 2.5]`
 
 > [!theorem] Generalized Shannon's Theorem
 > Let $\mathcal E$ be a cipher defined over $(\mathcal K, \mathcal M, \mathcal C)$. Suppose the semantic security advantage $\text{SSadv}[\mathcal A, \mathcal E] \leq \epsilon$ for all adversaries $\mathcal A$, including **computationally unbounded** ones. Then $|\mathcal K| \geq (1 - \epsilon) |\mathcal M|$.

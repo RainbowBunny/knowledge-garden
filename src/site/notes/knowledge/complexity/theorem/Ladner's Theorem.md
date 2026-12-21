@@ -28,7 +28,10 @@ Reference:
 
 ## Property
 
-> [!proof] Why — SAT padded by a slowly growing amount
+> [!intuition] Why
+> SAT padded by a slowly growing amount.
+
+> [!proof] Proof
 > Define $\mathsf{SAT}_H = \{\psi\, 0\, 1^{n^{H(n)}} : \psi \in \mathsf{SAT},\ |\psi| = n\}$, where $H(n)$ is computed by diagonalization: the least $i < \log \log n$ such that the $i$-th machine $M_i$ decides $\mathsf{SAT}_H$ correctly, within $i |x|^i$ steps, on all inputs of length at most $\log n$; and $\log \log n$ if there is none. Then $\mathsf{SAT}_H \in \mathsf{NP}$, and:
 > - If $\mathsf{SAT}_H \in \mathsf P$, then $H$ is bounded by a constant, the padding is polynomial, and $\mathsf{SAT} \in \mathsf P$.
 > - If $\mathsf{SAT}_H$ is NP-complete, then $H(n) \to \infty$, so the padding is super-polynomial, and a reduction from $\mathsf{SAT}$ to $\mathsf{SAT}_H$ maps formulas to much shorter formulas; iterating it decides $\mathsf{SAT}$ in polynomial time.

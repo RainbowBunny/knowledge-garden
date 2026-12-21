@@ -9,7 +9,7 @@
 
 ## The vision
 
-One connected reference for everything I learn. When something new arrives, the graph should surface everything already known about its objects, and the new thing should enter as a few leaf notes plus the links that place them. Like a literature review that never goes stale; like Lean's self-containment, but in natural language, for humans — no compiler, and none wanted.
+One connected reference for everything I learn. When something new arrives, the graph should surface everything already known about its objects, and the new thing should enter as a few leaf notes plus the links that place them. The statements are written to be read in natural language. An individual statement can also link to a machine-checked formalization through [[Statement Syntax#Optional formalization\|Statement Syntax#Optional formalization]].
 
 ## The method — signature and structure
 
@@ -20,7 +20,7 @@ Every piece of knowledge is one of five kinds:
 | **Object** | the raw typed things | `math/set theory/` | [[knowledge/math/set theory/relation/Relation\|Relation]], [[knowledge/math/set theory/operation/Binary Operation\|Binary Operation]], [[knowledge/math/set theory/Function\|Function]] |
 | **Property** | one axiom, stated once, in the Scope / Condition / Property shape | `math/property/`, `verifiable computing/property/` | [[knowledge/math/property/operation/Associativity\|Associativity]], [[knowledge/cryptography/verifiable computing/property/Soundness\|Soundness]] |
 | **Structure / scheme** | object + chosen properties, **composed by links** | `structures/`, `primitive/`, `proof system/` | [[knowledge/math/algebra/structures/group/Group\|Group]], [[knowledge/cryptography/verifiable computing/proof system/non-interactive/Non-interactive ARGument\|Non-interactive ARGument]] |
-| **Bridge** | a *translation* — two representations of the same thing, stated as an equivalence | wherever its ends are | [[knowledge/cryptography/verifiable computing/relation/R1CS to QAP Reduction\|R1CS to QAP Reduction]], [[knowledge/math/probability/Statistical Distance\|Statistical Distance]] ↔ [[knowledge/cryptography/foundations/Indistinguishability\|Indistinguishability]] |
+| **Bridge** | a *translation* — two representations of the same thing, stated as an equivalence | wherever its ends are | [[knowledge/cryptography/verifiable computing/relation/arithmetization/R1CS to QAP Reduction\|R1CS to QAP Reduction]], [[knowledge/math/probability/Statistical Distance\|Statistical Distance]] ↔ [[knowledge/cryptography/foundations/Indistinguishability\|Indistinguishability]] |
 | **Transform** | a *construction* — give it an $X$, it builds a $Y$. One direction, and it costs a loss factor | filed under the **output** | [[knowledge/cryptography/verifiable computing/compiler/Fiat-Shamir Transform\|Fiat-Shamir Transform]], [[knowledge/cryptography/primitive/public-key encryption/Fujisaki-Okamoto Transformation\|Fujisaki-Okamoto Transformation]] |
 
 A definition *links* its axioms and never restates them. `## Syntax` in a crypto note and `### Scope` in a math note are the same slot. Bridge and Transform are told apart by the **loss factor**: an equivalence is a bridge, a multiplicative constant in the theorem is a transform. A transform's inputs sit in its `Building Blocks` block, universally quantified, and each one must reappear in `## Security` as a hypothesis. A property becomes an axiom only when a definition requires it — which is why the folder is `property/`, not `axiom/`.
@@ -40,7 +40,7 @@ The crypto side's `## Syntax` / `## Scheme` split is one case of a pattern that 
 | a `def` on structures | a **Transform** note | [[knowledge/cryptography/verifiable computing/compiler/Fiat-Shamir Transform\|Fiat-Shamir Transform]], [[knowledge/cryptography/primitive/public-key encryption/Fujisaki-Okamoto Transformation\|Fujisaki-Okamoto Transformation]] |
 | `theorem` | `## Property` / `## Security` | correctness, an IND-CPA reduction |
 | `variable` / arguments | the `Setting` block, or the `### Scope` line | $R_q$; a group $\mathbb G$ of prime order |
-| `Iff` | a **Bridge** | [[knowledge/cryptography/verifiable computing/relation/R1CS to QAP Reduction\|R1CS to QAP Reduction]] |
+| `Iff` | a **Bridge** | [[knowledge/cryptography/verifiable computing/relation/arithmetization/R1CS to QAP Reduction\|R1CS to QAP Reduction]] |
 
 The strongest part is the middle row, because it is not an analogy: `property/` **is** the mixin folder. Mathlib defines `IsDomain` as a `Prop` mixin extending `IsCancelMulZero` and `Nontrivial` — which is exactly *a nonzero ring whose nonzero elements are cancellative*, the composed definition of [[knowledge/math/algebra/structures/ring/special ring/Integral Domain\|Integral Domain]] this vault already wants. Independent convergence is the best evidence the shape is right. **[Standard]**
 
@@ -51,7 +51,7 @@ It also says when to stop: **a mixin declares no carriers.** If a note in `prope
 The semantics live in four optional header lines, not in renamed headings:
 
 ```
-Extends:      [[knowledge/math/algebra/structures/Monoid\|Monoid]] + [[Inverse Element]]
+Extends:      [[Monoid]] + [[Inverse Element]]
 Instantiates: [[Public-Key Encryption]]
 Requires:     [[Extendable Output Function]]
 Reference:    <source>

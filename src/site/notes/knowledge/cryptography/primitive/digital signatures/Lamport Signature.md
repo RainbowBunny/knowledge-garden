@@ -47,7 +47,7 @@ Reference:
 
 ## Security
 
-> [!security] One-time secure if $f$ is one-way `[BS §14.1]` `[Rey9 §9.2]`
+> [!security] One-time secure if $f$ is one-way
 > **Scope**
 > - $f$: one-way over $(\mathcal X, \mathcal Y)$.
 > - $\mathcal A$: a signature adversary against $\mathcal S_L$ that makes at most one signing query.
@@ -57,17 +57,23 @@ Reference:
 > There is an inverter $\mathcal B$ for $f$, an elementary wrapper around $\mathcal A$, with
 > $$\mathsf{Adv}^{\mathsf{euf\text{-}cma}}_{\mathcal S_L}(\mathcal A) \leq 2v \cdot \mathsf{Adv}^{\mathsf{ow}}_{f}(\mathcal B).$$
 > For $v = 1$: $\mathsf{Adv}^{\mathsf{euf\text{-}cma}}_{\mathcal S_\mathrm{1bit}}(\mathcal A) \leq 2 \cdot \mathsf{Adv}^{\mathsf{ow}}_{f}(\mathcal B)$. So $\mathcal S_L$ is a [[knowledge/cryptography/primitive/digital signatures/Digital Signature#Unforgeability\|secure one-time signature]].
+>
+> `[BS §14.1]` `[Rey9 §9.2]`
 
-> [!proof] Why the factor $2v$ `[Rey9 §9.2]`
+> [!proof] Proof — the factor $2v$
 > $\mathcal B$ plants its challenge $y$ at a random position $(i, b)$ of the public key. A forgery on $m' \neq m$ differs from the signed $m$ in some bit $i$ and reveals a preimage of $y_{i, m'_i}$, never released; with probability $1/(2v)$ this is the planted position. `[Rey9]` concludes that Lamport's scheme is $2v$ times less secure than the one-way function.
+>
+> `[Rey9 §9.2]`
 
 > [!attack] Two signatures break it
 > Signatures on $0^v$ and $1^v$ reveal every $x_{i, b}$, after which anyone can sign any message. The key must sign once.
 
 ## Variant
 
-> [!remark] The scheme in `[Lam79]` is a subset scheme
+> [!remark] The scheme in is a subset scheme
 > Lamport's report signs a message by revealing 20 of 40 secret keys, the subset chosen by a function of the message — the [[knowledge/cryptography/primitive/digital signatures/General Lamport Framework\|General Lamport Framework]]. On the author's page, Lamport notes that Diffie and Hellman already mention the idea in _New Directions in Cryptography_ (1976).
+>
+> `[Lam79]`
 
 ## Related
 

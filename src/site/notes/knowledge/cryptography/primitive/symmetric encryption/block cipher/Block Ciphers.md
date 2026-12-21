@@ -217,7 +217,7 @@ Reference:
 >
 > `[BS §4.1.1]`. `⚠️ CLAUDE – verify:` the first implication needs $|\mathcal X|$ super-poly, since even a random permutation is predicted with probability $1/(|\mathcal X| - Q)$.
 
-> [!proof] Why the second
+> [!proof] Proof — the second
 > An adversary that recovers $k$ computes $\mathsf{Enc}(k, x_{Q+1})$ for any new point and predicts it exactly.
 
 > [!theorem] Exhaustive search in the ideal cipher model — enough plaintext–ciphertext pairs determine the key
@@ -232,8 +232,10 @@ Reference:
 >
 > `[BS §4.7.2]`. $\mathcal A_\mathrm{EX}$ tries every key against the $Q$ pairs; $\varepsilon$ bounds the chance that a wrong key also fits them all.
 
-> [!remark] A block cipher is a PRF `[BS §4.4.3]` `[Ros Lemma 7.2.1]`
+> [!remark] A block cipher is a PRF
 > When $|\mathcal X|$ is super-poly, a secure block cipher is also a secure [[knowledge/cryptography/special function/pseudorandom function/Pseudorandom Function\|PRF]] over $(\mathcal K, \mathcal X, \mathcal X)$: a random permutation and a random function are indistinguishable until a collision, which takes about $\sqrt{|\mathcal X|}$ queries.
+>
+> `[BS §4.4.3]` `[Ros Lemma 7.2.1]`
 
 ## Related
 
