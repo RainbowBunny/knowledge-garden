@@ -1,0 +1,130 @@
+/* Protocol Versions. Colours come from Obsidian's theme variables, which the garden also uses. */
+
+.pv-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.35em;
+  margin: 0.6em 0 0.3em;
+  font-size: 0.85em;
+}
+
+.pv-label {
+  color: var(--text-muted, #888);
+  margin-right: 0.2em;
+}
+
+.pv-toolbar button {
+  font: inherit;
+  line-height: 1.4;
+  padding: 0.05em 0.7em;
+  border-radius: 999px;
+  border: 1px solid var(--background-modifier-border, #c8c8c8);
+  background: transparent;
+  color: inherit;
+  cursor: pointer;
+  box-shadow: none;
+  height: auto;
+}
+
+.pv-steps {
+  display: inline-flex;
+  flex-wrap: wrap;
+  gap: 0.25em;
+}
+
+.pv-toolbar button[data-step] {
+  font-family: var(--font-monospace, monospace);
+}
+
+.pv-toolbar button.pv-done {
+  border-color: var(--interactive-accent, #6d5dd3);
+  color: var(--interactive-accent, #6d5dd3);
+}
+
+.pv-toolbar button[aria-pressed="true"] {
+  background: var(--interactive-accent, #6d5dd3);
+  border-color: var(--interactive-accent, #6d5dd3);
+  color: var(--text-on-accent, #fff);
+}
+
+.pv-toolbar button.pv-diff-button {
+  margin-left: 0.4em;
+}
+
+.pv-hidden {
+  display: none !important;
+}
+
+.pv-line {
+  display: block;
+}
+
+.pv-badge {
+  display: none;
+  margin-left: 0.5em;
+  padding: 0 0.4em;
+  border-radius: 4px;
+  border: 1px solid var(--background-modifier-border, #c8c8c8);
+  color: var(--text-muted, #888);
+  font-family: var(--font-monospace, monospace);
+  font-size: 0.75em;
+  white-space: nowrap;
+  vertical-align: middle;
+}
+
+.pv-badge.pv-show {
+  display: inline-block;
+}
+
+.pv-last {
+  color: var(--text-muted, #888);
+  font-size: 0.9em;
+}
+
+.pv-added {
+  background: rgba(var(--color-green-rgb, 46, 160, 67), 0.14);
+}
+
+.pv-removed {
+  background: rgba(var(--color-red-rgb, 220, 50, 47), 0.12);
+  opacity: 0.6;
+}
+
+/* Toolbar inside a callout's title bar */
+.callout-title:has(.pv-toolbar) {
+  flex-wrap: wrap;
+}
+
+.pv-toolbar.pv-in-title {
+  margin: 0 0 0 auto;
+  padding-left: 0.75em;
+  font-weight: normal;
+  font-style: normal;
+  font-variant: normal;
+  text-transform: none;
+  letter-spacing: normal;
+  cursor: default;
+}
+
+/* The note for the chosen version, at the top of the block */
+.pv-comment {
+  margin: 0.2em 0 0.7em;
+  padding: 0.45em 0.8em;
+  border-left: 3px solid var(--interactive-accent, #6d5dd3);
+  border-radius: 4px;
+  background: var(--background-modifier-hover, rgba(0, 0, 0, 0.04));
+  font-size: 0.93em;
+  line-height: 1.5;
+}
+
+.pv-comment-step {
+  font-family: var(--font-monospace, monospace);
+  font-size: 0.85em;
+  color: var(--interactive-accent, #6d5dd3);
+  margin-right: 0.6em;
+}
+
+.pv-comment-text + .pv-comment-text::before {
+  content: " ";
+}
