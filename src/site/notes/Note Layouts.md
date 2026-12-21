@@ -6,7 +6,9 @@
 
 *Every skeleton in one place. Pick a row, copy the block. The reasoning behind each lives in [[North Star\|North Star]], [[Foundation Layer\|Foundation Layer]] and [[Cryptography Layer\|Cryptography Layer]]; this file is the lookup.*
 
-Insertable copies are in `templates/`, prefixed `layout-` — **Insert template** puts one at the cursor.
+Choose the whole-note layout below. Before writing a definition, proposition, lemma, theorem, or corollary, open [[Statement Syntax\|Statement Syntax]] for the shared grammar and copyable statement blocks. Its [[Statement Syntax#Optional formalization\|formalization convention]] covers links to Lean and EasyCrypt declarations.
+
+Some layouts have insertable copies in `templates/`, prefixed `layout-`. **Insert template** puts one at the cursor. For the others, copy the block from this page.
 
 ## Which layout?
 
@@ -58,7 +60,7 @@ Fields:
 | `Reference:` *header* | where it comes from                                       | a paper URL, a book and section                                |
 | `aliases:` *frontmatter* | other names for the note, the acronym first             | `aliases: [SNARK]`                                             |
 | `Extends::`           | this **is** that one, plus a condition                    | `Extends:: [[Multitape Turing Machine]]`                       |
-| `Generalizes::`       | this **widens a slot** of that one                        | `Generalizes:: [[knowledge/computability/computing model/turing machine/Turing Machine\|Turing Machine]]`                             |
+| `Generalizes::`       | this **widens a slot** of that one                        | `Generalizes:: [[Turing Machine]]`                             |
 | `Instantiates::`      | a concrete witness of an interface                        | `Instantiates:: [[Public-Key Encryption]]`                     |
 | `Requires::`          | building blocks, or a theorem's dependencies              | `Requires:: [[Hardness and Completeness]]`                     |
 | `Member of::`         | this problem lies in that class                           | `Member of:: [[Class NP]]`                                     |
@@ -100,7 +102,7 @@ Worked: `DFA Extends:: NFA` ✓ (a DFA is an NFA with single-valued $\delta$) ·
 
 This has been reversed three times. When unsure, say the sentence out loud with *"every … is a …"*.
 
-Reversed twice more, found 2026-09-25: [[knowledge/math/algebra/structures/ring/ideal/Principal Ideal Domain\|Principal Ideal Domain]] said `Generalizes:: [[knowledge/math/algebra/structures/ring/special ring/Integral Domain\|Integral Domain]]` ("every integral domain is a PID" — false) and [[knowledge/math/algebra/structures/ring/ideal/Noetherian Ring\|Noetherian Ring]] said `Generalizes:: [[knowledge/math/algebra/structures/ring/special ring/Commutative Ring\|Commutative Ring]]`. Both are `Extends::`.
+Reversed twice more, found 2026-09-25: [[knowledge/math/algebra/structures/ring/ideal/Principal Ideal Domain\|Principal Ideal Domain]] said `Generalizes:: [[Integral Domain]]` ("every integral domain is a PID" — false) and [[knowledge/math/algebra/structures/ring/ideal/Noetherian Ring\|Noetherian Ring]] said `Generalizes:: [[Commutative Ring]]`. Both are `Extends::`.
 
 ### Origin and specialization — one concept across structures
 
@@ -226,10 +228,10 @@ Worked example: [[knowledge/cryptography/primitive/public-key encryption/Public-
 | [[Bootstrappable Encryption]] | contains its own decryption circuit | $\mathsf{Refresh}$ |
 
 ### Instantiations
-- [[knowledge/cryptography/primitive/public-key encryption/scheme/Kyber PKE\|Kyber PKE]] — Module-LWE
+- [[Kyber PKE]] — Module-LWE
 
 ### Constructions
-- [[knowledge/cryptography/secure computation/fully homomorphic encryption/Gentry Bootstrapping Transformation\|Gentry Bootstrapping Transformation]] — bootstrappable → leveled
+- [[Gentry Bootstrapping Transformation]] — bootstrappable → leveled
 
 ### Properties
 - [[Key-Dependent Message Security|KDM Security]]
@@ -303,7 +305,7 @@ Reference:
 > ---
 > ### Property
 > $\star$ is **<name>** iff
-> $\forall x \in O: \dots$
+> $$\forall x \in O: \dots$$
 
 ## Property
 
@@ -399,7 +401,7 @@ Reference:
 
 > [!definition] <Primitive> <Game> Advantage
 > <the experiment as a challenger/adversary table — see "Game form" under layout 10>
-> $\mathsf{Adv}^{\text{<game>}}_\Pi(\mathcal A) = \dots$
+> $$\mathsf{Adv}^{\text{<game>}}_\Pi(\mathcal A) = \dots$$
 > $\Pi$ is **<notion>** if <quantifier> such that the advantage is <bound> for every $\mathcal A \in \mathbb A$.
 
 ## Related                          ← grouped: Descendants · Instantiations · Constructions · Properties · Siblings
@@ -580,7 +582,7 @@ Reference:
 > **Goal** — $\mathcal A$ wins iff:
 > - <the winning condition, one bullet each>
 >
-> $\mathsf{Adv}^\mathsf{search}(\mathcal A) = \Pr[\mathcal A \text{ wins}].$
+> $$\mathsf{Adv}^\mathsf{search}(\mathcal A) = \Pr[\mathcal A \text{ wins}].$$
 
 ### Decision Variant                    ← a **distinguishing game**, drawn as in layout 10
 
@@ -594,7 +596,7 @@ Reference:
 > - **Output** — $\mathsf{Expt}_b(\mathcal A)$, the bit $b'$ in Game $b$.
 > - **Measure** — how far apart $\Pr[\mathsf{Expt}_0(\mathcal A) = 1]$ and $\Pr[\mathsf{Expt}_1(\mathcal A) = 1]$ are.
 >
-> $\mathsf{Adv}^\mathsf{decide}(\mathcal A) = \big|\Pr[\mathsf{Expt}_0(\mathcal A) = 1] - \Pr[\mathsf{Expt}_1(\mathcal A) = 1]\big|.$
+> $$\mathsf{Adv}^\mathsf{decide}(\mathcal A) = \big|\Pr[\mathsf{Expt}_0(\mathcal A) = 1] - \Pr[\mathsf{Expt}_1(\mathcal A) = 1]\big|.$$
 
 ## Claim
 
@@ -643,8 +645,8 @@ Two traps. **"Decision" means membership in the Problem note and distinguishing 
 >
 > ---
 > ### Property
-> $\mathsf{Adv}(\mathcal A) = \big|\Pr[\mathsf{Expt}_0(\mathcal A) = 1] - \Pr[\mathsf{Expt}_1(\mathcal A) = 1]\big|.$
-> $\Pi$ is <name> if $\mathsf{Adv}(\mathcal A) \leq \varepsilon$ for every $\mathcal A \in \mathbb A$. A **search** game ($\Pr[\text{win}]$) or a **distinguishing** game ($|\Pr[G_0] - \Pr[G_1]|$) — see [[knowledge/cryptography/foundations/Security Game\|Security Game]].
+> $$\mathsf{Adv}(\mathcal A) = \big|\Pr[\mathsf{Expt}_0(\mathcal A) = 1] - \Pr[\mathsf{Expt}_1(\mathcal A) = 1]\big|.$$
+> $\Pi$ is <name> if $\mathsf{Adv}(\mathcal A) \leq \varepsilon$ for every $\mathcal A \in \mathbb A$. A **search** game ($\Pr[\text{win}]$) or a **distinguishing** game ($|\Pr[G_0] - \Pr[G_1]|$) — see [[Security Game]].
 
 ## Variant
 
@@ -656,6 +658,7 @@ Two traps. **"Decision" means membership in the Problem note and distinguishing 
 - **Two stateful interactive machines.** $\mathcal C$ and $\mathcal A$ are interactive machines that keep state: each remembers everything it received and computed in earlier rows, including its random tape. So the adversary's column never shows inputs — write "chooses $m_0, m_1$ …", "sends $\mathbf x$", "outputs a bit $b'$", never $b' \leftarrow \mathcal A(c^*)$ or $\mathcal A_\mathsf{find}(\mathrm{pk})$. There is one adversary and no phases; a source that splits $\mathcal A$ into $(\mathcal A_1, \mathcal A_2)$ or threads a `state` gets that in the note's literature remark. Stated once in [[knowledge/cryptography/foundations/Security Game\|Security Game]].
 - **One equation per line.** In a cell, each assignment, sampling or update is its own line, separated by `<br>`; never chain two with `;`. The same outside the table: two displayed equations are two lines, and a condition with several equations is a list.
 - **Branch only where the games differ.** A distinguishing game has one table and a cell with two lines, **Game 0** and **Game 1**: the real branch first, the simulated / challenge-$m_1$ / fake-oracle branch second. A reduction then reads as a step from Game $i$ to Game $i+1$, and the hybrid argument has names for its games.
+- **Instantiate the generic game.** *Settled 2026-12-01.* A distinguishing notion is an instance of [[knowledge/cryptography/foundations/Security Game#Distinguishing Game\|Security Game#Distinguishing Game]]: put `Instantiates:: [[Security Game#Distinguishing Game]]` at the top of its definition callout, name what the two challengers do, and fill only the cells where Game 0 and Game 1 differ. Goal and Property are those of the generic game.
 - **The advantage is the difference**, $|\Pr[\mathsf{Expt}_0 = 1] - \Pr[\mathsf{Expt}_1 = 1]|$, not "the adversary guesses a hidden bit". The bit-guessing form $|\Pr[b' = b] - 1/2|$ is exactly half of it; mention that in a remark when a source uses it, and do not mix the two in one note.
 - **A search game has one branch** (soundness, unforgeability, linear-only): the challenger's last row computes the winning conditions.
 - **An oracle is a message.** A query is a pair of rows — the adversary sends, the challenger answers — marked "(repeated, adaptive, at most $q$ times)" when it repeats; the Access line says which answers are available.
@@ -704,11 +707,13 @@ Reference:
 >
 > ---
 > ### Condition
-> <side conditions the statement silently needs>
+> <side conditions the statement silently needs — omit the section when there are none>
 >
 > ---
 > ### Property
 > <the conclusion, with its bound>
+>
+> `[<source and number>]`
 
 ## Property
 
@@ -744,8 +749,8 @@ grep -rho '^> \[!\(theorem\|lemma\|proposition\|corollary\)\] .\+' --include='*.
 >
 > ---
 > **Property**
-> $1 \leq \lambda_i(\Lambda) \cdot \lambda_{n-i+1}(\Lambda^*),$   ← one relation per line
-> $\lambda_i(\Lambda) \cdot \lambda_{n-i+1}(\Lambda^*) \leq n.$
+> $$1 \leq \lambda_i(\Lambda) \cdot \lambda_{n-i+1}(\Lambda^*),$$   ← one relation per line
+> $$\lambda_i(\Lambda) \cdot \lambda_{n-i+1}(\Lambda^*) \leq n.$$
 >
 > `[<source and number>]`
 ```
@@ -753,7 +758,9 @@ grep -rho '^> \[!\(theorem\|lemma\|proposition\|corollary\)\] .\+' --include='*.
 - **Scope is a list, never a sentence.** No "Let $L$ be a lattice of dimension $n$ and let …": each object the statement uses gets its own bullet with its type. A symbol declared in the note's `Parameters` callout is still listed, so the statement can be read alone.
 - **Property is one relation per line.** A two-sided bound or a chain $a = b \leq c$ is two lines. An existential gets a short lead-in and a bullet per condition (*there is a matrix $U$ with* — $U \in \mathbb Z^{n \times n}$; $B' = BU$; $\det U = \pm 1$). An equivalence is one line. Prose comes after the relations, and only for a consequence ("Hence $\det L$ does not depend on $\mathcal F$").
 - **Bold labels, not headings.** A note can hold ten such statements, and `### Scope` headings would flood its outline; a graduated theorem note keeps the `###` headings and its `### Condition` section.
-- **Citation last**, on its own line under Property; notes on the source (a misprint, a stronger hypothesis elsewhere, a `⚠️ CLAUDE – verify:`) follow it.
+- **Citation last**, on its own line under Property; notes on the source (a misprint, a stronger hypothesis elsewhere, a `⚠️ CLAUDE – verify:`) follow it. *Settled 2026-12-01:* this holds for every callout — definitions, remarks, examples, security statements — and the key never sits in the callout title.
+- **Proofs.** *Settled 2026-12-01.* A proof callout is titled `Proof`, or `Proof — <what it proves>` when the note has several. Its idea goes in an `[!intuition] Why` callout directly above it; the proof callout holds only the argument.
+- **No empty Condition.** *Settled 2026-12-01.* Omit `### Condition` (or a `**Condition**` label) when there is no extra hypothesis: the Scope already fixes the objects.
 - **The same discipline as a quantified security statement** (§ 10, *No game where the source has none*): the quantified objects first, one per line, then the displayed result.
 - **Definitions do not restate their Parameters.** Under a `Parameters` callout, the definition body starts with the term defined, not with "Let …".
 
@@ -826,7 +833,7 @@ Reference:
 
 > [!theorem] <Name> Hierarchy Theorem
 > If $f, g$ are [[Computable Function|<Time/Space>-Constructible]] and <gap condition>, then
-> $\mathsf{NAME}(f(n)) \subsetneq \mathsf{NAME}(g(n))$
+> $$\mathsf{NAME}(f(n)) \subsetneq \mathsf{NAME}(g(n))$$
 
 ## Related
 ```
@@ -847,7 +854,7 @@ Reference:
 > Requires:: [[Class <GENERATOR>]]
 >
 > ---
-> $\mathsf{NAME} = \bigcup_{c} \mathsf{GENERATOR}(n^c)$
+> $$\mathsf{NAME} = \bigcup_{c} \mathsf{GENERATOR}(n^c)$$
 
 > [!definition] Class <NAME> (machine form)        ← optional unfolding
 
@@ -895,7 +902,7 @@ Reference:
 
 `definition` · `theorem` · `proposition` · `lemma` · `corollary` · `remark` · `example` · `property` · `security` · `scheme` · `algorithm` · `pseudocode` (CLRS-style code) · `construction` · `question` · `conjecture` · `principle` · `proof` · `todo`
 
-**`[!intuition]`** is for the `## Intuition` section and the *Why this field* callout of a MOC; **`[!attack]`** (styled, still unused) is for `## Cryptanalysis`.
+**`[!intuition]`** is for the `## Intuition` section, the *Why this field* callout of a MOC, and the idea of a proof, directly above its `[!proof] Proof`; **`[!attack]`** (styled, still unused) is for `## Cryptanalysis`.
 
 **Say why.** *Added 2026-11-16, at your request.* Every MOC opens with a `[!intuition] Why this field` callout under its one-sentence description: what question the field answers and where the vault uses it, in two or three sentences. A note gets `## Intuition` with one `[!intuition] Why` callout whenever its definition does not by itself say why anyone would define it — what problem the concept solves, or what goes wrong without it. Skip it for one-line axioms whose use is obvious ([[knowledge/math/property/relation/Irreflexivity\|Irreflexivity]], [[knowledge/math/property/relation/Asymmetry\|Asymmetry]]). The callout motivates; it never states a result the rest of the note depends on.
 

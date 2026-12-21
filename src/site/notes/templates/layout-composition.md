@@ -15,7 +15,7 @@ Reference:
 > Extends:: [[]]
 >
 > ---
-> A **** is a [[]] that is also [[\|]] that is also [[]]. 
+> A **** is a [[]] that is also [[]]. 
 
 ## Related
 
